@@ -16,10 +16,10 @@ if TYPE_CHECKING:
 
 
 class Target(Sprite):
-    """A stationary target that is destroyed when hit by a bullet."""
+    """A stationary target that is destroyed when hit by a bullet"""
 
     def __init__(self, game: 'AlienInvasion', x: float, y: float):
-        """Create a target with its top left at (x, y)."""
+        """Create a target with its top left at (x, y)"""
         super().__init__()
         self.screen = game.screen
         self.settings = game.settings
@@ -32,5 +32,24 @@ class Target(Sprite):
         self.rect.topleft = (int(x), int(y))
 
     def draw_target(self):
-        """Draw the target on the screen."""
+        """Draw the target on the screen"""
         self.screen.blit(self.image, self.rect)
+
+
+class TargetField:
+    """Manages the grid of stationary targets"""
+
+    def __init__(self, game: 'AlienInvasion') -> None:
+        """Create the target group and fill it with a grid of stationary targets"""
+        self.game = game
+        self.settings = game.settings
+        self.targets = pygame.sprite.Group()
+        self.create_targets()
+
+    def create_targets(self):
+        """Fill the group with a centered grid of targets"""
+        width = self.settings.target_w
+        height = self.settings.target_h
+        gap = self.settings.target_gap
+        cols = self.settings.target_cols
+        rows = self.settings.target_rows
