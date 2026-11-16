@@ -72,3 +72,9 @@ class PickupManager:
         for pickup in self.pickups.copy():
             if pickup.rect.top >= self.settings.screen_h:
                 self.pickups.remove(pickup)
+
+    def check_collection(self, ship):
+        """Removes pickups touching the ship and returns a list of their kinds"""
+        collected = pygame.sprite.spritecollide(
+            ship, self.pickups, True)  # type: ignore
+        return [pickup.kind for pickup in collected]
