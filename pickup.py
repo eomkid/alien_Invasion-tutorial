@@ -13,3 +13,16 @@ class Pickup(Sprite):
     def __init__(self, game: "AlienInvasion", kind: str, x: float, y: float):
         """Spawns a pickup object of the given kind at the specified x and y """
         super().__init__()
+        self.game = game
+        self.screen = game.screen
+        self.settings = game.settings
+        self.kind = kind
+
+        self.image = pygame.Surface(
+            (self.settings.pickup_w, self.settings.pickup_h))
+        self.image.fill(self.settings.pickup_colors[kind])
+
+        pygame.draw.rect(self.image, (255, 255, 255), self.image.get_rect(), 2)
+        self.rect = self.image.get_rect()
+        self.rect.midtop = (int(x), int(y))
+        self.y = float(self.rect.y)
