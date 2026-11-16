@@ -35,3 +35,14 @@ class Pickup(Sprite):
     def draw_pickup(self):
         """Draws the pickup to the screen"""
         self.screen.blit(self.image, self.rect)
+
+
+class PickupManager:
+    """Controls pickups: Responsible for spawning and handling the collection of them"""
+
+    def __init__(self, game: "AlienInvasion"):
+        """Sets up a empty pickup group and the spawn timer."""
+        self.game = game
+        self.settings = game.settings
+        self.pickups = pygame.sprite.Group()
+        self.last_spawn = pygame.time.get_ticks()
