@@ -60,3 +60,36 @@ class Arsenal:
                 self.selected_weapon = candidate
                 break
         print(f"HUD => Weapon Selected: {self.selected_weapon}")
+
+    def fire_special(self):
+        """Fire the selected special weapon. Returns True if it fired"""
+        if self.ammo[self.selected_weapon] <= 0:
+            return False
+
+        if self.selected_weapon == "spread":
+            self._fire_spread()
+        elif self.selected_weapon == "pierce":
+            self._fire_pierce()
+
+        self.ammo[self.selected_weapon] -= 1
+        if self.ammo[self.selected_weapon] == 0:
+            self.cycle_weapon()
+        print(f"HUD => ammo: {self.ammo}, Selected: {self.selected_weapon}")
+        return True
+
+    def _fire_spread(self):
+        """Fires three bullets, one straight ahead and the other 2 off to the sides."""
+        angle = self.settings.spread_angle
+        for bullet_angle in (-angle, 0, angle):
+            self.arsenal.add(Bullet(self.game, bullet_angle))
+
+    def _fire_pierce(self):
+        """Fires a single bullet straight ahead that can hit 2 enemies before being destroyed"""
+        # FIXME
+        self.arsenal.add(Bullet(self.game))
+
+    def reset_ammo(self):
+        """Sets all special ammo back to zero"""
+        for kind in self.ammo:
+            self.ammo[kind] = 0
+        self.selected_weapon = self.settings.pickup_kinds[0]
