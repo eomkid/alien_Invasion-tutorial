@@ -40,7 +40,7 @@ class Settings:
         self.pickup_w = 30
         self.pickup_h = 30
         self.pickup_speed = 3
-        self.pickup_spawn_rate = 1500
+        self.pickup_spawn_rate = 5000
         self.pickup_kinds = ["spread", "pierce"]
         self.pickup_colors = {"spread": (0, 200, 255), "pierce": (255, 140, 0)}
 
