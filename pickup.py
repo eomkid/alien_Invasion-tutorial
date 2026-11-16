@@ -11,7 +11,7 @@ class Pickup(Sprite):
     """A pickup item that spawns at a designated point on the screens then falls down """
 
     def __init__(self, game: "AlienInvasion", kind: str, x: float, y: float):
-        """Spawns a pickup object of the given kind at the specified x and y """
+        """Creates a pickup object of the given kind at the specified x and y """
         super().__init__()
         self.game = game
         self.screen = game.screen
@@ -46,3 +46,17 @@ class PickupManager:
         self.settings = game.settings
         self.pickups = pygame.sprite.Group()
         self.last_spawn = pygame.time.get_ticks()
+
+    def spawn_pickup(self, x=None, y=None, kind=None):
+        """Spawns a single pickup. Any parameters not given are randomly assigned.
+
+        Allowing for parameters to be taken from other sources such as the location of a killed alien
+        """
+        if x is None:
+            half_w = self.settings.pickup_w//2
+            x = random.randint(half_w, self.settings.screen_w - half_w)
+        if y is None:
+            y = -self.settings.pickup_h
+        if kind is None:
+            kind = random.choice(self.settings.pickup_kinds)
+        self.pickups.add(Pickup(self.game, kind, x, y))
