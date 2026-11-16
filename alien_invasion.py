@@ -63,7 +63,7 @@ class AlienInvasion:
 
     def _check_collisions(self):
         for kind in self.pickups.check_collection(self.ship):
-            print(f"Collected:{kind}")
+            self.ship.arsenal.add_ammo(kind)
 
         # check collisions for ship
         if self.ship.check_collisions(self.alien_fleet.fleet):
@@ -110,6 +110,7 @@ class AlienInvasion:
         self.HUD.update_scores()
         self._reset_level()
         self.pickups.reset()
+        self.ship.arsenal.reset_ammo()
         self.ship._center_ship()
         self.game_active = True
         pygame.mouse.set_visible(False)
@@ -159,6 +160,12 @@ class AlienInvasion:
             if self.ship.fire():
                 self.laser_sound.play()
                 self.laser_sound.fadeout(250)
+        elif event.key == pygame.K_x:
+            if self.ship.fire_special():
+                self.laser_sound.play()
+                self.laser_sound.fadeout(250)
+        elif event.key == pygame.K_c:
+            self.ship.cycle_weapon()
 
             # play laser sound
         elif event.key == pygame.K_q:
