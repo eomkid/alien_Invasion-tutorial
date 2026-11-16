@@ -1,3 +1,13 @@
+"""
+Program Name: Alien Invasion
+Author: Brandon Barrett
+Purpose: This files handles ship related things, such as
+movement, resposition the ship, controlling and calling weapons to be
+fired
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+
+Date Updated: November 15, 2026
+"""
 import pygame
 from typing import TYPE_CHECKING
 

@@ -1,3 +1,13 @@
+"""
+Program Name: Alien Invasion
+Author: Brandon Barrett
+Purpose: This file stores the data related to bullets.
+Primarily all calculations done on their movement and controlling it movement
+As well as drawing it
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+
+Date Updated: November 15, 2026
+"""
 import pygame
 import math
 from pygame.sprite import Group, Sprite

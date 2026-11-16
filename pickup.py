@@ -1,3 +1,13 @@
+"""
+Program Name: Alien Invasion
+Author: Brandon Barrett
+Purpose: This module handles pickups that the player can use to combat 
+enemies. It handles the object itself as well as controlling spawning 
+and checking if a power up has been collected.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+
+Date Updated: November 15, 2026
+"""
 import pygame
 import random
 from pygame.sprite import Group, Sprite

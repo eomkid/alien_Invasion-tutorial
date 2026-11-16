@@ -1,3 +1,13 @@
+"""
+Program Name: Alien Invasion
+Author: Brandon Barrett
+Purpose: This file manages bullet kinds and actually firing them.
+It also handles the management of special kinds of bullets and tracking
+collision between bullets and other entities
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+
+Date Updated: November 15, 2026
+"""
 import pygame
 from bullet import Bullet
 from typing import TYPE_CHECKING

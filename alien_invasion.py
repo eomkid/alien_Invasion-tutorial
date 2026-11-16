@@ -1,9 +1,9 @@
 """
 Program Name: Alien Invasion
-Author: Brandon
+Author: Brandon Barrett
 Purpose: Main game runs the game loop for the
 free-moving ship, special weapon pickups, and stationary test targets.
-Some base systems (fleet, HUD, scoring, buttons) are commented out
+Some base systems like: fleet, HUD, scoring and buttons are commented out
 until Milestone 2.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 

@@ -1,3 +1,13 @@
+"""
+Program Name: Alien Invasion
+Author: Brandon Barrett
+Purpose: This setting files is where most fixed values for the game are stored.
+Such as sprites sizes, speed, angles and spawn rates.
+As well as spacing between entities
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+
+Date Updated: November 15, 2026
+"""
 from pathlib import Path
 
 
