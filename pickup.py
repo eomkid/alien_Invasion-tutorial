@@ -60,3 +60,15 @@ class PickupManager:
         if kind is None:
             kind = random.choice(self.settings.pickup_kinds)
         self.pickups.add(Pickup(self.game, kind, x, y))
+
+    def update(self):
+        """Spawns the pickups on a timer, moves them, and removes any that fall off the screen"""
+        now = pygame.time.get_ticks()
+        if now - self.last_spawn >= self.settings.pickup_spawn_rate:
+            self.spawn_pickup()
+            self.last_spawn = now
+
+        self.pickups.update()
+        for pickup in self.pickups.copy():
+            if pickup.rect.top >= self.settings.screen_h:
+                self.pickups.remove(pickup)
