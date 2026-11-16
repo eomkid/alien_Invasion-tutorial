@@ -1,9 +1,9 @@
 """
-Program Name: Alien Invasion - Track 1
+Program Name: Alien Invasion
 Author: Brandon Barrett
 Purpose: Defines stationary Target sprites and the TargetField that builds
-    them. Used for Milestone 1 as dummy enemies so the new weapons can be
-    tested before the alien fleet is brought back in Milestone 2.
+them. Used for Milestone 1 as dummy enemies so the new weapons can be
+tested before the alien fleet is brought back in Milestone 2.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 Date Updated: November 15, 2026
 """
@@ -53,3 +53,22 @@ class TargetField:
         gap = self.settings.target_gap
         cols = self.settings.target_cols
         rows = self.settings.target_rows
+
+        field_width = cols * width + (cols - 1) * gap
+        start_x = (self.settings.screen_w - field_width) // 2
+
+        for row in range(rows):
+            for col in range(cols):
+                x = start_x + col * (width + gap)
+                y = self.settings.target_top + row * (height + gap)
+                self.targets.add(Target(self.game, x, y))
+
+    def respawn_if_cleared(self):
+        """Rebuild the grid once every target has been destroyed."""
+        if not self.targets:
+            self.create_targets()
+
+    def draw(self):
+        """Draw every target."""
+        for target in self.targets:
+            target.draw_target()
