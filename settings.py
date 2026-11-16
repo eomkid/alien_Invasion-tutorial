@@ -27,6 +27,13 @@ class Settings:
         self.alien_w = 40
         self.alien_h = 40
 
+        self.pickup_w = 30
+        self.pickup_h = 30
+        self.pickup_speed = 3
+        self.pickup_spawn_rate = 5000
+        self.pickup_kinds = ["spread", "pierce"]
+        self.pickup_colors = {"spread": (0, 200, 255), "pierce": (255, 140, 0)}
+
         self.fleet_direction = 1
 
         self.button_w = 200
