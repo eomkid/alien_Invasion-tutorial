@@ -56,6 +56,9 @@ class Settings:
         self.bullet_speed = 7
         self.bullet_amount = 5
 
+        self.spread_angle = 15
+        self.ammo_per_pickup = {"spread": 5, "pierce": 3}
+
         self.fleet_speed = 2
         self.fleet_drop_speed = 40
         self.alien_points = 50
