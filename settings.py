@@ -5,7 +5,7 @@ class Settings:
     """This class serves as a container for all settings in the game"""
 
     def __init__(self):
-        """Contains all static settings for the game to function properly such as reference to images, sounds"""
+        """Contains all static settings for the game to function properly such as reference to images and sounds"""
         self.name: str = 'Alien Invasion'
         self.screen_w = 1200
         self.screen_h = 800
