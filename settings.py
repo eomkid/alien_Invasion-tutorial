@@ -6,7 +6,7 @@ class Settings:
 
     def __init__(self):
         """Contains all static settings for the game to function properly such as reference to images and sounds"""
-        self.name: str = 'Alien Invasion'
+        self.name: str = 'Space Police - Track 1: Mechanics '
         self.screen_w = 1200
         self.screen_h = 800
         self.FPS = 60
@@ -33,6 +33,15 @@ class Settings:
         self.pickup_spawn_rate = 5000
         self.pickup_kinds = ["spread", "pierce"]
         self.pickup_colors = {"spread": (0, 200, 255), "pierce": (255, 140, 0)}
+
+        # Temp Targets for the purpose of Demo
+        self.target_file = Path.cwd() / 'Assets' / 'images' / 'enemy_4.png'
+        self.target_w = 40
+        self.target_h = 40
+        self.target_rows = 4
+        self.target_cols = 9
+        self.target_gap = 20
+        self.target_top = 80
 
         self.fleet_direction = 1
 
