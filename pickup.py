@@ -79,6 +79,11 @@ class PickupManager:
             ship, self.pickups, True)  # type: ignore
         return [pickup.kind for pickup in collected]
 
+    def draw(self):
+        """Draw the pickups"""
+        for pickup in self.pickups:
+            pickup.draw_pickup()
+
     def reset(self):
         """Clears all pickups and resets the spawn timer"""
         self.pickups.empty()
