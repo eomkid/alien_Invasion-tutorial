@@ -1,7 +1,7 @@
 import pygame
 import random
 from pygame.sprite import _Group, Sprite
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
@@ -26,3 +26,12 @@ class Pickup(Sprite):
         self.rect = self.image.get_rect()
         self.rect.midtop = (int(x), int(y))
         self.y = float(self.rect.y)
+
+    def update(self):
+        """Moves the pickup down the screen."""
+        self.y += self.settings.pickup_speed
+        self.rect.y = int(self.y)
+
+    def draw_pickup(self):
+        """Draws the pickup to the screen"""
+        self.screen.blit(self.image, self.rect)
