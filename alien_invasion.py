@@ -9,6 +9,7 @@ from alien_fleet import AlienFleet
 from time import sleep
 from button import Button
 from hud import HUD
+from pickup import PickupManager
 
 
 class AlienInvasion:
@@ -39,6 +40,9 @@ class AlienInvasion:
         self.impact_sound.set_volume(0.7)
 
         self.ship = Ship(self, Arsenal(self))
+
+        self.pickups = PickupManager(self)
+
         self.alien_fleet = AlienFleet(self)
         self.alien_fleet.create_fleet()
 
@@ -51,12 +55,16 @@ class AlienInvasion:
             self._check_events()
             if self.game_active:
                 self.ship.update()
+                self.pickups.update()
                 self.alien_fleet.update_fleet()
                 self._check_collisions()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
 
     def _check_collisions(self):
+        for kind in self.pickups.check_collection(self.ship):
+            print(f"Collected:{kind}")
+
         # check collisions for ship
         if self.ship.check_collisions(self.alien_fleet.fleet):
             self._check_game_status()
@@ -101,6 +109,7 @@ class AlienInvasion:
         self.game_stats.reset_stats()
         self.HUD.update_scores()
         self._reset_level()
+        self.pickups.reset()
         self.ship._center_ship()
         self.game_active = True
         pygame.mouse.set_visible(False)
@@ -108,6 +117,7 @@ class AlienInvasion:
     def _update_screen(self):
         self.screen.blit(self.bg, (0, 0))
         self.ship.draw()
+        self.pickups.draw()
         self.alien_fleet.draw()
         self.HUD.draw()
 
