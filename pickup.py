@@ -78,3 +78,8 @@ class PickupManager:
         collected = pygame.sprite.spritecollide(
             ship, self.pickups, True)  # type: ignore
         return [pickup.kind for pickup in collected]
+
+    def reset(self):
+        """Clears all pickups and resets the spawn timer"""
+        self.pickups.empty()
+        self.last_spawn = pygame.time.get_ticks()
