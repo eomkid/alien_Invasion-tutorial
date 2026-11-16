@@ -1,4 +1,5 @@
 import pygame
+import math
 from pygame.sprite import Group, Sprite
 from typing import TYPE_CHECKING, Any
 
@@ -7,23 +8,36 @@ if TYPE_CHECKING:
 
 
 class Bullet(Sprite):
-    def __init__(self, game: 'AlienInvasion') -> None:
+    """A bullet fired from the ship. Angle defaults to 0 going directly up from the ship"""
+
+    def __init__(self, game: 'AlienInvasion', angle: float = 0) -> None:
+        """Creates a bullet at the tip of the ship, directed by the angle.
+        Positive angles go right and negative angles go left
+        """
         super().__init__()
         self.game = game
         self.screen = game.screen
         self.settings = game.settings
+        self.angle_rad = math.radians(angle)
 
         self.image = pygame.image.load(self.settings.bullet_file)
         self.image = pygame.transform.scale(
             self.image, (self.settings.bullet_w, self.settings.bullet_h))
+        self.image = pygame.transform.rotate(self.image, -angle)
 
         self.rect = self.image.get_rect()
         self.rect.midtop = game.ship.rect.midtop
+        self.x = float(self.rect.x)
         self.y = float(self.rect.y)
 
     def update(self):
-        self.y -= self.settings.bullet_speed
+        """Updates a bullet to allow it to travel in it intended direction"""
+        speed = self.settings.bullet_speed
+        self.x += speed * math.sin(self.angle_rad)
+        self.y -= speed * math.cos(self.angle_rad)
+        self.rect.x = int(self.x)
         self.rect.y = int(self.y)
 
     def draw_bullet(self):
+        """Draw the bullet to the screen"""
         self.screen.blit(self.image, self.rect)
