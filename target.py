@@ -30,3 +30,7 @@ class Target(Sprite):
 
         self.rect = self.image.get_rect()
         self.rect.topleft = (int(x), int(y))
+
+    def draw_target(self):
+        """Draw the target on the screen."""
+        self.screen.blit(self.image, self.rect)
