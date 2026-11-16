@@ -42,3 +42,21 @@ class Arsenal:
             self.arsenal.add(new_bullet)
             return True
         return False
+
+    def add_ammo(self, kind):
+        """Adds the ammo from a collected pickup of the given kind"""
+        if self.ammo[self.selected_weapon] == 0:
+            self.selected_weapon = kind
+        self.ammo[kind] += self.settings.ammo_per_pickup[kind]
+        print(f"HUD => ammo: {self.ammo}, Selected: {self.selected_weapon}")
+
+    def cycle_weapon(self):
+        """Switch to the next special weapon that has ammo left."""
+        kinds = self.settings.pickup_kinds
+        start = kinds.index(self.selected_weapon)
+        for step in range(1, len(kinds) + 1):
+            candidate = kinds[(start + step) % len(kinds)]
+            if self.ammo[candidate] > 0:
+                self.selected_weapon = candidate
+                break
+        print(f"HUD => Weapon Selected: {self.selected_weapon}")
