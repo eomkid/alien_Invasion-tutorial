@@ -65,6 +65,14 @@ class Ship:
         """Calls for the arsenal to fire a bullet and returns True if one was fired"""
         return self.arsenal.fire_bullet()
 
+    def fire_special(self):
+        """Requests for the arsenal to fire the selected special weapon"""
+        return self.arsenal.fire_special()
+
+    def cycle_weapon(self):
+        """Requests that the arsenal switch to the next special weapon with ammo"""
+        self.arsenal.cycle_weapon()
+
     def check_collisions(self, other_group):
         """Recenters the ship and returns True if something in the group was hit"""
         if pygame.sprite.spritecollideany(self, other_group):  # type: ignore
