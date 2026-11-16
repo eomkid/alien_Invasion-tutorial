@@ -7,7 +7,10 @@ if TYPE_CHECKING:
 
 
 class Ship:
+    """This is the class to represent the player's ship it handles movement and drawing the ship"""
+
     def __init__(self, game: 'AlienInvasion', arsenal: 'Arsenal'):
+        """Loads the ship's image and setups movement conditionals"""
         self.game = game
         self.settings = game.settings
         self.screen = game.screen
@@ -21,34 +24,49 @@ class Ship:
         self._center_ship()
         self.moving_right = False
         self.moving_left = False
+        self.moving_up = False
+        self.moving_down = False
         self.arsenal = arsenal
 
     def _center_ship(self):
+        """Put the ship at the bottom center of the play area and, attaches the float values of its rect"""
         self.rect.midbottom = self.boundaries.midbottom
         self.x = float(self.rect.x)
+        self.y = float(self.rect.y)
 
     def update(self):
-        # updating the position of the ship
+        """Updates the ship's positions and it's bullets each frame"""
         self._update_ship_movement()
         self.arsenal.update_arsenal()
 
         self.rect.x = int(self.x)
+        self.rect.y = int(self.y)
 
     def _update_ship_movement(self):
+        """Moves the ship based on direction conditionals"""
         temp_speed = self.settings.ship_speed
         if self.moving_right and self.rect.right < self.boundaries.right:
             self.x += temp_speed
         if self.moving_left and self.rect.left > self.boundaries.left:
             self.x -= temp_speed
+        if self.moving_up:
+            self.y -= temp_speed
+        if self.moving_down:
+            self.y += temp_speed
+        self.y = max(self.settings.ship_max_y, min(
+            self.y, self.boundaries.bottom - self.rect.height))
 
     def draw(self):
+        """Draws the bullets then the ship"""
         self.arsenal.draw()
         self.screen.blit(self.image, self.rect)
 
     def fire(self):
+        """Calls for the arsenal to fire a bullet and returns True if one was fired"""
         return self.arsenal.fire_bullet()
 
     def check_collisions(self, other_group):
+        """Recenters the ship and returns True if something in the group was hit"""
         if pygame.sprite.spritecollideany(self, other_group):  # type: ignore
             # Ignoring a type checker error that produces no current bugs at runtime
             self._center_ship()
