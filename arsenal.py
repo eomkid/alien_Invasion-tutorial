@@ -43,6 +43,20 @@ class Arsenal:
             return True
         return False
 
+    def check_hits(self, targets):
+        """Kills every alien touched by the bullets and returns what aliens were hit
+
+        Normal bullets are destroyed after hitting a singling alien
+
+        Piercing bullets survive until they leave the screen"""
+
+        hits = pygame.sprite.groupcollide(targets, self.arsenal, True, False)
+        for bullets in hits.values():
+            for bullet in bullets:
+                if not bullet.piercing:
+                    bullet.kill()
+        return hits
+
     def add_ammo(self, kind):
         """Adds the ammo from a collected pickup of the given kind"""
         if self.ammo[self.selected_weapon] == 0:
@@ -84,9 +98,8 @@ class Arsenal:
             self.arsenal.add(Bullet(self.game, bullet_angle))
 
     def _fire_pierce(self):
-        """Fires a single bullet straight ahead that can hit 2 enemies before being destroyed"""
-        # FIXME
-        self.arsenal.add(Bullet(self.game))
+        """Fires a single bullet that isnt immediately destroyed after hitting a single alien"""
+        self.arsenal.add(Bullet(self.game, piercing=True))
 
     def reset_ammo(self):
         """Sets all special ammo back to zero"""

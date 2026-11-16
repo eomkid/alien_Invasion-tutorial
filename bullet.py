@@ -10,11 +10,13 @@ if TYPE_CHECKING:
 class Bullet(Sprite):
     """A bullet fired from the ship. Angle defaults to 0 going directly up from the ship"""
 
-    def __init__(self, game: 'AlienInvasion', angle: float = 0) -> None:
+    def __init__(self, game: 'AlienInvasion', angle: float = 0, piercing: bool = False) -> None:
         """Creates a bullet at the tip of the ship, directed by the angle.
         Positive angles go right and negative angles go left
+        A piercing bullet is not immediately destroyed upon hitting a single alien
         """
         super().__init__()
+        self.piercing = piercing
         self.game = game
         self.screen = game.screen
         self.settings = game.settings

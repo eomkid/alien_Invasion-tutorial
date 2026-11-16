@@ -75,8 +75,7 @@ class AlienInvasion:
             self._check_game_status()
 
         # check collisions of projectiles and aliens
-        collisions = self.alien_fleet.check_collisions(
-            self.ship.arsenal.arsenal)
+        collisions = self.ship.arsenal.check_hits(self.alien_fleet.fleet)
         if collisions:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
