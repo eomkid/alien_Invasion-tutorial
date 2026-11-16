@@ -1,18 +1,31 @@
+"""
+Program Name: Alien Invasion
+Author: Brandon
+Purpose: Main game runs the game loop for the
+free-moving ship, special weapon pickups, and stationary test targets.
+Some base systems (fleet, HUD, scoring, buttons) are commented out
+until Milestone 2.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+
+Date Updated: November 15, 2026
+"""
 import sys
 import pygame
 from settings import Settings
-from game_stats import GameStats
+# M2: from game_stats import GameStats
 from ship import Ship
 from arsenal import Arsenal
-# from alien import Alien
-from alien_fleet import AlienFleet
-from time import sleep
-from button import Button
-from hud import HUD
+# M2: from alien import Alien
+# M2: from alien_fleet import AlienFleet
+# M2: from time import sleep
+# M2: from button import Button
+# M2: from hud import HUD
 from pickup import PickupManager
+from target import TargetField
 
 
 class AlienInvasion:
+    """Overall class that manages the game's assets and behavior."""
 
     def __init__(self):
         pygame.init()
@@ -27,8 +40,8 @@ class AlienInvasion:
         self.bg = pygame.transform.scale(
             self.bg, (self.settings.screen_w, self.settings.screen_h))
 
-        self.game_stats = GameStats(self)
-        self.HUD = HUD(self)
+        # M2: self.game_stats = GameStats(self)
+        # M2: self.HUD = HUD(self)
         self.running = True
         self.clock = pygame.time.Clock()
 
@@ -43,11 +56,17 @@ class AlienInvasion:
 
         self.pickups = PickupManager(self)
 
-        self.alien_fleet = AlienFleet(self)
-        self.alien_fleet.create_fleet()
+        # Stationary targets: Standing in for fleet
+        self.targets = TargetField(self)
 
-        self.play_button = Button(self, "Play")
-        self.game_active = False
+        # M2: self.alien_fleet = AlienFleet(self)
+        # M2: self.alien_fleet.create_fleet()
+
+        # M2: self.play_button = Button(self, "Play")
+
+        # As the play button is not need for M1 the game state is set to true for the time being
+        self.game_active = True
+        pygame.mouse.set_visible(False)
 
     def run_game(self):
         # Game loop
@@ -56,7 +75,7 @@ class AlienInvasion:
             if self.game_active:
                 self.ship.update()
                 self.pickups.update()
-                self.alien_fleet.update_fleet()
+                # M2: self.alien_fleet.update_fleet()
                 self._check_collisions()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
@@ -66,87 +85,94 @@ class AlienInvasion:
             self.ship.arsenal.add_ammo(kind)
 
         # check collisions for ship
-        if self.ship.check_collisions(self.alien_fleet.fleet):
-            self._check_game_status()
+        # M2: if self.ship.check_collisions(self.alien_fleet.fleet):
+        # M2:     self._check_game_status()
             # substract a life if possible
 
         # check collisions for aliens and bottom of screen
-        if self.alien_fleet.check_fleet_bottom():
-            self._check_game_status()
+        # M2: if self.alien_fleet.check_fleet_bottom():
+        # M2:     self._check_game_status()
 
-        # check collisions of projectiles and aliens
-        collisions = self.ship.arsenal.check_hits(self.alien_fleet.fleet)
+        # check collisions of projectiles and the test target FIXME later after M1
+        collisions = self.ship.arsenal.check_hits(self.targets.targets)
         if collisions:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
-            self.game_stats.update(collisions)
-            self.HUD.update_scores()
+            # M2: self.game_stats.update(collisions)
+            # M2: self.HUD.update_scores()
 
-        if self.alien_fleet.check_destroyed_status():
-            self._reset_level()
-            self.settings.increase_difficulty()
-            # update game stats level
-            self.game_stats.update_level()
-            # update HUD view
-            self.HUD.update_level()
+        # Respawns targets once all are gone so the test doesnt require constant restarts
+        self.targets.respawn_if_cleared()
 
-    def _check_game_status(self):
-        if self.game_stats.ships_left > 0:
-            self.game_stats.ships_left -= 1
-            self._reset_level()
-            sleep(.5)
-        else:
-            self.game_active = False
+        # M2: if self.alien_fleet.check_destroyed_status():
+        # M2: self._reset_level()
+        # M2: self.settings.increase_difficulty()
+        # update game stats level
+        # M2: self.game_stats.update_level()
+        # update HUD view
+        # M2: self.HUD.update_level()
 
-    def _reset_level(self):
-        self.ship.arsenal.arsenal.empty()
-        self.alien_fleet.fleet.empty()
-        self.alien_fleet.create_fleet()
+    # M2: def _check_game_status(self):
+        # M2: if self.game_stats.ships_left > 0:
+        # M2:     self.game_stats.ships_left -= 1
+        # M2:     self._reset_level()
+        # M2:     sleep(.5)
+        # M2: else:
+        # M2:     self.game_active = False
 
-    def restart_game(self):
-        self.settings.initialize_dynamic_settings()
-        self.game_stats.reset_stats()
-        self.HUD.update_scores()
-        self._reset_level()
-        self.pickups.reset()
-        self.ship.arsenal.reset_ammo()
-        self.ship._center_ship()
-        self.game_active = True
-        pygame.mouse.set_visible(False)
+    # M2: def _reset_level(self):
+    # M2:     self.ship.arsenal.arsenal.empty()
+    # M2:     self.alien_fleet.fleet.empty()
+    # M2:     self.alien_fleet.create_fleet()
+
+    # M2: def restart_game(self):
+    # M2:     self.settings.initialize_dynamic_settings()
+    # M2:     self.game_stats.reset_stats()
+    # M2:     self.HUD.update_scores()
+    # M2:     self._reset_level()
+    # M2:     self.pickups.reset()
+    # M2:     self.ship.arsenal.reset_ammo()
+    # M2:     self.ship._center_ship()
+    # M2:     self.game_active = True
+    # M2:     pygame.mouse.set_visible(False)
 
     def _update_screen(self):
+        """Redraws everything on the screen and flips it to the new frame"""
         self.screen.blit(self.bg, (0, 0))
         self.ship.draw()
         self.pickups.draw()
-        self.alien_fleet.draw()
-        self.HUD.draw()
+        self.targets.draw()
+        # M2: self.alien_fleet.draw()
+        # M2: self.HUD.draw()
 
-        if not self.game_active:
-            self.play_button.draw()
-            pygame.mouse.set_visible(True)
+        # M2: if not self.game_active:
+        # M2:     self.play_button.draw()
+        # M2:     pygame.mouse.set_visible(True)
 
         pygame.display.flip()
 
     def _check_events(self):
+        """Respond to key presses and window events types"""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
-                self.game_stats.save_scores()
+            # M2:     self.game_stats.save_scores()
                 pygame.quit()
                 sys.exit()
             elif event.type == pygame.KEYDOWN and self.game_active == True:
                 self._check_keydown_events(event)
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
-            elif event.type == pygame.MOUSEBUTTONDOWN:
-                self._check_button_clicked()
+            # M2: elif event.type == pygame.MOUSEBUTTONDOWN:
+            # M2:     self._check_button_clicked()
 
-    def _check_button_clicked(self):
-        mouse_pos = pygame.mouse.get_pos()
-        if self.play_button.check_click(mouse_pos):
-            self.restart_game()
+    # M2: def _check_button_clicked(self):
+    # M2:     mouse_pos = pygame.mouse.get_pos()
+    # M2:     if self.play_button.check_click(mouse_pos):
+    # M2:         self.restart_game()
 
     def _check_keydown_events(self, event):
+        """Responds to keys press and other game events"""
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = True
         elif event.key == pygame.K_LEFT:
@@ -169,7 +195,7 @@ class AlienInvasion:
             # play laser sound
         elif event.key == pygame.K_q:
             self.running = False
-            self.game_stats.save_scores()
+        # M2:     self.game_stats.save_scores()
             pygame.quit()
             sys.exit()
 
