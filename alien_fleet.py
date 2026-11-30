@@ -49,7 +49,7 @@ class AlienFleet:
 
         self._create_rectangle_fleet(
             alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset)
-        self.reset_fire_timer()
+        self._reset_fire_timer()
 
     def _create_rectangle_fleet(self, alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset):
         """Creates a gird of the aliens, giving each row its own health"""
@@ -99,21 +99,43 @@ class AlienFleet:
 
         self.fleet.add(new_alien)
 
-    def _check_fleet_edges(self):
-        alien: Alien
-        for alien in self.fleet:
-            if alien.check_edges():
-                self._drop_alien_fleet()
-                self.fleet_direction *= -1
-                break
+    def _random_delay(self):
+        """Returns a random time, in milliseconds between alien shots"""
+        return random.randint(int(self.settings.enemy_fire_delay_min), int(self.settings.enemy_fire_delay_max))
 
-    def _drop_alien_fleet(self):
-        for alien in self.fleet:
-            alien.y += self.fleet_drop_speed
+    def _reset_fire_timer(self):
+        """Clears who is shooting and schedules the first shot of a new fleet"""
+        self.shooter = None
+        self.last_shooter = None
+        self.next_fire_time = (pygame.time.get_ticks() +
+                               self.settings.enemy_fire_start_delay)
 
     def update_fleet(self):
-        self._check_fleet_edges()
-        self.fleet.update()
+        """Deals with alien firing and moves the alien bullets each frame"""
+        self._update_shooting()
+        self.enemy_bullets.update()
+        self._remove_bullets_offscreen()
+
+    def _update_shooting(self):
+        """Picks a shooter, warns with a flash, then fires when the timer is up"""
+        if not self.fleet:
+            return
+        now = pygame.time.get_ticks()
+
+        if self.shooter is not None and not self.shooter.alive():
+            self.shooter = None
+
+        if self.shooter is None and now >= self.next_fire_time - self.settings.tracking_time:
+            self.shooter = self._choose_shooter()
+            if self.shooter is not None:
+                self.shooter.tracking = True
+
+        if self.shooter is not None and now >= self.next_fire_time:
+            self._fire_from(self.shooter)
+            self.shooter.tracking = False
+            self.last_shooter = self.shooter
+            self.shooter = None
+            self.next_fire_time = now + self._random_delay()
 
     def draw(self):
         alien: 'Alien'
