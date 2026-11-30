@@ -11,7 +11,7 @@ Date Updated: November 29, 2026
 import math
 import random
 import pygame
-from pygame.sprite import _Group, Sprite
+from pygame.sprite import Group, Sprite
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
