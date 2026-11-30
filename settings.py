@@ -72,20 +72,12 @@ class Settings:
         self.pickup_w = 30
         self.pickup_h = 30
         self.pickup_speed = 3
-        self.pickup_spawn_rate = 5000
+        self.pickup_spawn_rate = 8000
         self.pickup_kinds = ["spread", "pierce"]
-        self.pickup_colors = {"spread": (0, 200, 255), "pierce": (255, 140, 0)}
-
-        # Temp Targets for the purpose of Demo
-        self.target_file = Path.cwd() / 'Assets' / 'images' / 'enemy_4.png'
-        self.target_w = 40
-        self.target_h = 40
-        self.target_rows = 4
-        self.target_cols = 9
-        self.target_gap = 20
-        self.target_top = 80
-
-        self.fleet_direction = 1
+        self.pickup_weights = {"spread": 10,
+                               "pierce": 8, "shield": 1, "life": 1}
+        self.pickup_colors = {"spread": (0, 200, 255), "pierce": (
+            255, 140, 0), "shield": (80, 255, 120), "life": (255, 80, 160)}
 
         self.button_w = 200
         self.button_l = 50
