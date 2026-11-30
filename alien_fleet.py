@@ -156,6 +156,25 @@ class AlienFleet:
             return None
         return random.choice(allowed)
 
+    def _fire_from(self, alien):
+        """Fires a bullet from the alien, sometime aimed directly at the player"""
+        angle = 0
+        if random.random() < self.settings.aimed_shot_chance:
+            angle = self._aim_angle(alien)
+        bullet = EnemyBullet(self.game, alien.rect.midbottom, angle)
+        self.enemy_bullets.add(bullet)
+        self.game.enemy_fire_sound.play()
+        self.game.enemy_fire_sound.fadeout(250)
+
+    def _aim_angle(self, alien):
+        """Returns the angle, in degrees from directly down, that points at the player"""
+        ship = self.game.ship
+        fx = ship.rect.centerx - alien.rect.centerx
+        fy = max(ship.rect.centery - alien.rect.bottom, 1)
+        angle = math.degrees(math.atan2(fx, fy))
+        limit = self.settings.max_aim_angle
+        return max(-limit, min(limit, angle))
+
     def draw(self):
         alien: 'Alien'
         for alien in self.fleet:
