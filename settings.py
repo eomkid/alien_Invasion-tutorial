@@ -47,6 +47,22 @@ class Settings:
         self.alien_w = 40
         self.alien_h = 40
 
+        self.alien_row_health = [3, 2, 2, 1]
+        self.alien_health_tints = {
+            1: (255, 255, 255),
+            2: (255, 215, 210),
+            3: (190, 120, 255)
+        }
+
+        self.tracking_time = 300
+        self.tracking_blink = 60
+        self.max_aim_angle = 60
+
+        self.alien_drop_chance = 0.12
+
+        self.enemy_bullet_w = 14
+        self.enemy_bullet_h = 40
+
         self.pickup_w = 30
         self.pickup_h = 30
         self.pickup_speed = 3
