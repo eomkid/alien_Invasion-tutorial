@@ -60,3 +60,11 @@ class Asteroid(Sprite):
         pygame.draw.polygon(
             surface, self.settings.asteroid_outline, points, 3)
         return surface
+
+    @property
+    def hitbox(self):
+        """A squares smaller than the actually image, used to determine collision with the ship"""
+        side = int(self.size * self.settings.asteroid_hitbox_ratio)
+        box = pygame.Rect(0, 0, side, side)
+        box.center = self.rect.center
+        return box
