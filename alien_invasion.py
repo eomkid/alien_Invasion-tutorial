@@ -68,20 +68,34 @@ class AlienInvasion:
         pygame.mouse.set_visible(False)
 
     def run_game(self):
-        # Game loop
+        """Runs the main game"""
         while self.running:
             self._check_events()
             if self.game_active:
                 self.ship.update()
                 self.pickups.update()
-                # M2: self.alien_fleet.update_fleet()
+                self.alien_fleet.update_fleet()
+                self.asteroids.update()
                 self._check_collisions()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
 
     def _check_collisions(self):
+        """Runs every collision check"""
+        self._check_pickup_collection()
+        self._check_player_hit()
+        self._check_projectile_hits()
+        self._check_level_cleared()
+
+    def _check_pickup_collection(self):
+        """Applies the effect of every pickup that the player catches"""
         for kind in self.pickups.check_collection(self.ship):
-            self.ship.arsenal.add_ammo(kind)
+            if kind in self.settings.pickup_kinds:
+                self.ship.arsenal.add_ammo(kind)
+            elif kind == "shield":
+                self.ship.give_shield()
+            elif kind == "life":
+                self.game_stats.add_life()
 
         # check collisions for ship
         # M2: if self.ship.check_collisions(self.alien_fleet.fleet):
