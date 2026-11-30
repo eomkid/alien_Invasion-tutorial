@@ -67,8 +67,24 @@ class GameStats():
 
     def print_lives(self):
         """Shows the current lives in the console as to not go over the scope of this milestone"""
+        print(f"HUD => Lives: {self.ships_left}/{self.max_ships}")
+
+    def lose_life(self):
+        """Takes away a life. Returns true if the player still has lives left"""
+        self.ships_left -= 1
+        self.print_lives()
+        return self.ships_left > 0
+
+    def add_life(self):
+        """Gives an extra life if the player is under the cap. Return true if one was added"""
+        if self.ships_left >= self.max_ships:
+            return False
+        self.ships_left += 1
+        self.print_lives()
+        return True
 
     def update(self, collisions):
+        """Updates the score, max score and hiscore after aliens are killed"""
         # update score
         self._update_score(collisions)
         # update max_score
@@ -77,16 +93,20 @@ class GameStats():
         self._update_hi_score()
 
     def _update_max_score(self):
+        """Raises the max score if the current score is higher"""
         if self.score > self.max_score:
             self.max_score = self.score
 
     def _update_hi_score(self):
+        """Raises the hiscore if the cureent score is higher"""
         if self.score > self.hi_score:
             self.hi_score = self.score
 
     def _update_score(self, collisions):
+        """Adds points for every alien killed"""
         for alien in collisions.values():
             self.score += self.settings.alien_points
 
     def update_level(self):
+        """ Goes up a level in the game"""
         self.level += 1
