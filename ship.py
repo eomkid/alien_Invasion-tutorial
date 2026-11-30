@@ -77,9 +77,20 @@ class Ship:
             self.y, self.boundaries.bottom - self.rect.height))
 
     def draw(self):
-        """Draws the bullets then the ship"""
+        """Draws the bullets then the ship (blinks while invulnerable), then the shield if the player has one"""
         self.arsenal.draw()
-        self.screen.blit(self.image, self.rect)
+        if self._visible_this_frame():
+            self.screen.blit(self.image, self.rect)
+        if self.has_shield:
+            pygame.draw.circle(self.screen, self.settings.shield_color,
+                               self.rect.center, self.settings.shield_radius, 3)
+
+    def _visible_this_frame(self):
+        """Returns false on the frames off frames of the flash while the ship is invulnerable"""
+        if not self.is_invulnerable():
+            return True
+        now = pygame.time.get_ticks()
+        return (now//self.settings.flash_interval) % 2 == 0
 
     def fire(self):
         """Calls for the arsenal to fire a bullet and returns True if one was fired"""
@@ -92,6 +103,14 @@ class Ship:
     def cycle_weapon(self):
         """Requests that the arsenal switch to the next special weapon with ammo"""
         self.arsenal.cycle_weapon()
+
+    def is_invulnerable(self):
+        """Returns true while the ship is still being protected after being hit"""
+        return pygame.time.get_ticks() < self.invulnerable_until
+
+    def start_invulernablity(self, duration):
+        """Makes the ship unable to be hurt for a given time"""
+        self.invulnerable_until = pygame.time.get_ticks()+duration
 
     def check_collisions(self, other_group):
         """Recenters the ship and returns True if something in the group was hit"""
