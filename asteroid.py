@@ -12,7 +12,7 @@ import math
 import random
 import pygame
 from pygame.sprite import _Group, Sprite
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
@@ -68,3 +68,23 @@ class Asteroid(Sprite):
         box = pygame.Rect(0, 0, side, side)
         box.center = self.rect.center
         return box
+
+    def take_hit(self, damage: int = 1):
+        """Removes health from the asteroid. Returns true if it is destroyed"""
+        self.health -= damage
+        if self.health <= 0:
+            self.kill()
+            return True
+        return False
+
+    def update(self):
+        """Moves the asteroid down, drifts it sidewats and spins it"""
+        self.y += self.speed
+        self.x += self.drift
+        self.angle = (self.angle + self.spin) % 300
+        self.image = pygame.transform.rotate(self.base_image, self.angle)
+        self.rect = self.image.get_rect(center=(int(self.x), int(self.y)))
+
+    def draw_asteroid(self):
+        """Draws the asteroid to the screen"""
+        self.screen.blit(self.image, self.rect)
