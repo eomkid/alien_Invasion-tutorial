@@ -6,7 +6,7 @@ It also handles the management of special kinds of bullets and tracking
 collision between bullets and other entities
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 
-Date Updated: November 15, 2026
+Date Updated: November 29, 2026
 """
 import pygame
 from bullet import Bullet
@@ -54,18 +54,34 @@ class Arsenal:
         return False
 
     def check_hits(self, targets):
-        """Kills every alien touched by the bullets and returns what aliens were hit
+        """Damages every alien hit by a bullet.
+
+        Check if aliens were hit method and return True if destroyed
+        Also keeps track aliens hit, and which of them get destroyed
 
         Normal bullets are destroyed after hitting a singling alien
 
-        Piercing bullets survive until they leave the screen"""
+        Piercing bullets survive until they leave the screen and only damage
+        an alien once per bullet"""
 
-        hits = pygame.sprite.groupcollide(targets, self.arsenal, True, False)
-        for bullets in hits.values():
+        destroyed = []
+        was_hit = False
+
+        hits = pygame.sprite.groupcollide(targets, self.arsenal, False, False)
+        for target, bullets in hits.items():
             for bullet in bullets:
-                if not bullet.piercing:
+                if not bullet.alive() or not target.alive():
+                    continue
+                if bullet.piercing:
+                    if target in bullet.hit_targets:
+                        continue
+                    bullet.hit_targets.add(target)
+                else:
                     bullet.kill()
-        return hits
+                was_hit = True
+                if target.take_hit():
+                    destroyed.append(target)
+        return was_hit, destroyed
 
     def add_ammo(self, kind):
         """Adds the ammo from a collected pickup of the given kind"""
