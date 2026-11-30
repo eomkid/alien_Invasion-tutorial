@@ -11,7 +11,7 @@ Date Updated: November 29, 2026
 import math
 import random
 import pygame
-from pygame.sprite import Sprite
+from pygame.sprite import _Group, Sprite
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -19,4 +19,28 @@ if TYPE_CHECKING:
 
 
 class Asteroid(Sprite):
-    pass
+    """A rock that tumbles down the screen. Bigger rocks take more hits to destroy"""
+
+    def __init__(self, game: "AlienInvasion", x: float, size: int, speed: float, drift: float, spin: float):
+        """Creates an asteroid just above the screen at x"""
+        super().__init__()
+        self.screen = game.screen
+        self.settings = game.settings
+        self.size = size
+        self.speed = speed
+        self.drift = drift
+        self.spin = spin
+        self.angle = 0.0
+
+        if size < 45:
+            self.health = 1
+        elif size < 60:
+            self.health = 2
+        else:
+            self.health = 3
+
+        self.base_image = self._make_image(size)
+        self.image = self.base_image
+        self.rect = self.image.get_rect(center=(int(x), -size))
+        self.x = float(self.rect.centerx)
+        self.y = float(self.rect.centery)
