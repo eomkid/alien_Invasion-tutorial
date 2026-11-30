@@ -116,7 +116,20 @@ class Settings:
         self.asteroid_speed_max = 4
 
     def increase_difficulty(self):
-        """Multiples some dynamic settings to allows for scaling difficulty"""
+        """Multiples some dynamic settings to allows for scaling difficulty.
+        Additionally alien shots get faster and more frequent, with an increased change to be aimed.
+        Asteroid spawn will also increase and start falling faster"""
         self.ship_speed *= self.difficulty_scale
         self.bullet_speed *= self.difficulty_scale
-        self.fleet_speed *= self.difficulty_scale
+        self.enemy_bullet_speed *= self.difficulty_scale
+
+        self.enemy_fire_delay_max = max(
+            1500, self.enemy_fire_delay_max / self.difficulty_scale)
+        self.aimed_shot_chance = min(0.8, self.aimed_shot_chance + 0.1)
+
+        self.asteroid_spawn_min = max(
+            1500, self.asteroid_spawn_min / self.difficulty_scale)
+        self.asteroid_spawn_max = max(
+            3500, self.asteroid_spawn_max / self.difficulty_scale)
+        self.asteroid_speed_min *= self.difficulty_scale
+        self.asteroid_spawn_max *= self.difficulty_scale
