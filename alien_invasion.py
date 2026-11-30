@@ -174,37 +174,41 @@ class AlienInvasion:
     def _update_screen(self):
         """Redraws everything on the screen and flips it to the new frame"""
         self.screen.blit(self.bg, (0, 0))
-        self.ship.draw()
+        self.asteroids.draw()
+        self.alien_fleet.draw()
         self.pickups.draw()
-        self.targets.draw()
-        # M2: self.alien_fleet.draw()
-        # M2: self.HUD.draw()
+        self.ship.draw()
+        # self.HUD.draw()
 
-        # M2: if not self.game_active:
-        # M2:     self.play_button.draw()
-        # M2:     pygame.mouse.set_visible(True)
+        # if not self.game_active:
+        #     self.play_button.draw()
+        #     pygame.mouse.set_visible(True)
 
         pygame.display.flip()
+
+    def _quit_game(self):
+        """Closes the game"""
+        self.running = False
+        # self.game_stats.save_score()
+        pygame.quit()
+        sys.exit()
 
     def _check_events(self):
         """Respond to key presses and window events types"""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                self.running = False
-            # M2:     self.game_stats.save_scores()
-                pygame.quit()
-                sys.exit()
+                self._quit_game()
             elif event.type == pygame.KEYDOWN and self.game_active == True:
                 self._check_keydown_events(event)
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
-            # M2: elif event.type == pygame.MOUSEBUTTONDOWN:
-            # M2:     self._check_button_clicked()
+            # elif event.type == pygame.MOUSEBUTTONDOWN:
+            #   self._check_button_clicked()
 
-    # M2: def _check_button_clicked(self):
-    # M2:     mouse_pos = pygame.mouse.get_pos()
-    # M2:     if self.play_button.check_click(mouse_pos):
-    # M2:         self.restart_game()
+    # def _check_button_clicked(self):
+    #    mouse_pos = pygame.mouse.get_pos()
+    #    if self.play_button.check_click(mouse_pos):
+    #        self.restart_game()
 
     def _check_keydown_events(self, event):
         """Responds to keys press and other game events"""
