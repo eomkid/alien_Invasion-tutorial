@@ -212,6 +212,17 @@ class AlienInvasion:
 
     def _check_keydown_events(self, event):
         """Responds to keys press and other game events"""
+
+        if event.key == pygame.K_q:
+            self._quit_game()
+            #   self.game_stats.save_scores()
+            return
+        if event.key == pygame.K_r:
+            self.restart_game()
+            return
+        if not self.game_active:
+            return
+
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = True
         elif event.key == pygame.K_LEFT:
@@ -231,14 +242,8 @@ class AlienInvasion:
         elif event.key == pygame.K_c:
             self.ship.cycle_weapon()
 
-            # play laser sound
-        elif event.key == pygame.K_q:
-            self.running = False
-        # M2:     self.game_stats.save_scores()
-            pygame.quit()
-            sys.exit()
-
     def _check_keyup_events(self, event):
+        """Stops the ship from movement the keys are released"""
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = False
         elif event.key == pygame.K_LEFT:
