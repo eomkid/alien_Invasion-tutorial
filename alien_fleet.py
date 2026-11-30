@@ -175,20 +175,22 @@ class AlienFleet:
         limit = self.settings.max_aim_angle
         return max(-limit, min(limit, angle))
 
+    def _remove_bullets_offscreen(self):
+        """Removes enemy bullets that has left the screen"""
+        for bullet in self.enemy_bullets.copy():
+            if (bullet.rect.top >= self.settings.screen_h
+                    or bullet.rect.right <= 0
+                    or bullet.rect.left >= self.settings.screen_w):
+                self.enemy_bullets.remove(bullet)
+
     def draw(self):
+        """Draws the aliens and then the enemy bullets"""
         alien: 'Alien'
         for alien in self.fleet:
             alien.draw_alien()
-
-    def check_collisions(self, other_group):
-        return pygame.sprite.groupcollide(self.fleet, other_group, True, True)
-
-    def check_fleet_bottom(self):
-        alien: Alien
-        for alien in self.fleet:
-            if alien.rect.bottom >= self.settings.screen_h:
-                return True
-        return False
+        for bullet in self.enemy_bullets:
+            bullet.draw_bullet()
 
     def check_destroyed_status(self):
+        """Returns True once the fleet has been destroyed"""
         return not self.fleet
