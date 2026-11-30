@@ -6,7 +6,7 @@ Primarily all calculations done on their movement and controlling it movement
 As well as drawing it
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 
-Date Updated: November 15, 2026
+Date Updated: November 26, 2026
 """
 import pygame
 import math
@@ -27,6 +27,7 @@ class Bullet(Sprite):
         """
         super().__init__()
         self.piercing = piercing
+        self.hit_targets = set()
         self.game = game
         self.screen = game.screen
         self.settings = game.settings
