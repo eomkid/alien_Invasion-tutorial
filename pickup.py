@@ -2,11 +2,11 @@
 Program Name: Alien Invasion
 Author: Brandon Barrett
 Purpose: This module handles pickups that the player can use to combat 
-enemies. It handles the object itself as well as controlling spawning 
-and checking if a power up has been collected.
+enemies. It handles the object itself as well as controlling spawning,
+alien drops and checking if a power up has been collected.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 
-Date Updated: November 15, 2026
+Date Updated: November 29, 2026
 """
 import pygame
 import random
@@ -56,6 +56,19 @@ class PickupManager:
         self.settings = game.settings
         self.pickups = pygame.sprite.Group()
         self.last_spawn = pygame.time.get_ticks()
+
+    def _choose_kind(self):
+        """Picks a random kind using the weights in settings.
+        Shields and lifes are rare. Lives are left out if the player is at 
+        their cap, and a shield is left out when the player already has one"""
+
+        weights = dict(self.settings.pickup_weights)
+        stats = self.game.game_stats
+        if stats.ships_left >= stats.max_ships:
+            weights.pop("life", None)
+        if self.game.ship.has_shield:
+            weights.pop("shield", None)
+        return random.choice(list(weights), weights=list(weights.values()))[0]
 
     def spawn_pickup(self, x=None, y=None, kind=None):
         """Spawns a single pickup. Any parameters not given are randomly assigned.
