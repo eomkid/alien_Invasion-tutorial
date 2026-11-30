@@ -108,14 +108,29 @@ class Ship:
         """Returns true while the ship is still being protected after being hit"""
         return pygame.time.get_ticks() < self.invulnerable_until
 
-    def start_invulernablity(self, duration):
+    def start_invulnerability(self, duration):
         """Makes the ship unable to be hurt for a given time"""
         self.invulnerable_until = pygame.time.get_ticks()+duration
 
-    def check_collisions(self, other_group):
-        """Recenters the ship and returns True if something in the group was hit"""
-        if pygame.sprite.spritecollideany(self, other_group):  # type: ignore
-            # Ignoring a type checker error that produces no current bugs at runtime
-            self._center_ship()
-            return True
-        return False
+    def check_hit(self, group):
+        """Removes every sprite in the group touching the ship's hitbox.
+        Returns True if at least one was touching."""
+        hit = False
+        ship_box = self.hitbox
+        for sprite in group.copy():
+            if ship_box.colliderect(sprite.hitbox):
+                sprite.kill()
+                hit = True
+        return hit
+
+    def take_hit(self):
+        """Handles the ship being hit. Returns True if the hit costs a life.
+
+        A shield absorbs the hit instead, breaks, and gives a short moment of protection"""
+        if self.has_shield:
+            self.has_shield = False
+            self.start_invulnerability(
+                self.settings.shield_break_invulnerable_time)
+            print("HUD => Shield: broken")
+            return False
+        return True
