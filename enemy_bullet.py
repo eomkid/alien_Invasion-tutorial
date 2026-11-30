@@ -26,7 +26,8 @@ class EnemyBullet(Sprite):
         self.settings = game.settings
         self.angle_rad = math.radians(angle)
 
-        self.image = pygame.image.load(self.settings.bullet_file)
+        self.image = pygame.image.load(
+            self.settings.bullet_file).convert_alpha()
         self.image = pygame.transform.scale(
             self.image, (self.settings.enemy_bullet_w, self.settings.enemy_bullet_h))
         self.image = pygame.transform.rotate(self.image, 180 + angle)

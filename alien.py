@@ -27,7 +27,8 @@ class Alien(Sprite):
         self.boundaries = fleet.game.screen.get_rect()
         self.settings = fleet.game.settings
 
-        self.base_image = pygame.image.load(self.settings.alien_file)
+        self.base_image = pygame.image.load(
+            self.settings.alien_file).convert_alpha()
         self.base_image = pygame.transform.scale(
             self.base_image, (self.settings.alien_w, self.settings.alien_h))
 
