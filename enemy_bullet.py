@@ -8,7 +8,7 @@ Date Updated: Novemeber 29, 2026
 """
 import math
 import pygame
-from pygame.sprite import _Group, Sprite
+from pygame.sprite import Group, Sprite
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
