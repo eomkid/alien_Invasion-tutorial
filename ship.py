@@ -3,10 +3,11 @@ Program Name: Alien Invasion
 Author: Brandon Barrett
 Purpose: This files handles ship related things, such as
 movement, resposition the ship, controlling and calling weapons to be
-fired
+fired. It also handles the ship being hit, it's shields the flashing after
+being dying to represent invulerability and the ship's hitbox
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 
-Date Updated: November 15, 2026
+Date Updated: November 29, 2026
 """
 import pygame
 from typing import TYPE_CHECKING
@@ -37,6 +38,15 @@ class Ship:
         self.moving_up = False
         self.moving_down = False
         self.arsenal = arsenal
+
+        self.has_shield = False
+        self.invulnerable_until = 0
+
+    @property
+    def hitbox(self):
+        """The slightly smaller rect used to decide if the ship was hit or not"""
+        shrink = self.settings.ship_hitbox_shrink
+        return self.rect.inflate(-shrink, -shrink)
 
     def _center_ship(self):
         """Put the ship at the bottom center of the play area and, attaches the float values of its rect"""
