@@ -44,3 +44,19 @@ class Asteroid(Sprite):
         self.rect = self.image.get_rect(center=(int(x), -size))
         self.x = float(self.rect.centerx)
         self.y = float(self.rect.centery)
+
+    def _make_image(self, size):
+        """Draws the asteroid"""
+        surface = pygame.Surface((size, size), pygame.SRCALPHA)
+        center = size / 2
+        sides = 10
+        points = []
+        for i in range(sides):
+            point_angle = 2 * math.pi * i / sides
+            radius = (size / 2) * random.uniform(0.7, 1.0)
+            points.append((center + radius * math.cos(point_angle),
+                           center + radius * math.sin(point_angle)))
+        pygame.draw.polygon(surface, self.settings.asteroid_color, points)
+        pygame.draw.polygon(
+            surface, self.settings.asteroid_outline, points, 3)
+        return surface
