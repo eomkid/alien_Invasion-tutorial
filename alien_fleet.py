@@ -1,23 +1,42 @@
+"""
+Program Name: Alien Invasion
+Author: Brandon Barrett
+Purpose: Builds the alien fleet and controls how it fights back> The fleet stays in place.
+On a random timer, the lowest alien of a random column flashes then fires, never being the
+same alien twice in a row. Some shots will be aimed at the player.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: November 29, 2026
+"""
 import pygame
+import math
+import random
 from typing import TYPE_CHECKING
 from alien import Alien
+from enemy_bullet import EnemyBullet
 
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
 
 
 class AlienFleet:
+    """Holds the aliens, and controls when they fire and their bullets"""
 
     def __init__(self, game: 'AlienInvasion') -> None:
+        """Sets up the groups and the firing state, then builds the fleet"""
         self.game = game
         self.settings = game.settings
         self.fleet = pygame.sprite.Group()
-        self.fleet_direction = self.settings.fleet_direction
-        self.fleet_drop_speed = self.settings.fleet_drop_speed
+        self.enemy_bullets = pygame.sprite.Group()
+
+        self.shooter = None
+        self.last_shooter = None
+        self.next_fire_time = 0
 
         self.create_fleet()
 
     def create_fleet(self):
+        """Builds the fleet and restarts the firing timer"""
+        self.fleet.empty()
         alien_w = self.settings.alien_w
         alien_h = self.settings.alien_h
         screen_w = self.settings.screen_w
