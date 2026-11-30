@@ -137,6 +137,25 @@ class AlienFleet:
             self.shooter = None
             self.next_fire_time = now + self._random_delay()
 
+    def _choose_shooter(self):
+        """Picks a ranndom alien from the lowest alien in each column.
+        The alien that fired last is skipped unless it is the only alien left
+        """
+        front_line = {}
+        for alien in self.fleet:
+            column = alien.rect.x
+            lowest = front_line.get(column)
+            if lowest is None or alien.rect.y > lowest.rect.y:
+                front_line[column] = alien
+
+        allowed = [alien for alien in front_line.values(
+        ) if alien is not self.last_shooter]
+        if not allowed:
+            allowed = list(front_line.values())
+        if not allowed:
+            return None
+        return random.choice(allowed)
+
     def draw(self):
         alien: 'Alien'
         for alien in self.fleet:
