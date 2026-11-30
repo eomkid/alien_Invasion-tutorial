@@ -134,3 +134,26 @@ class Ship:
             print("HUD => Shield: broken")
             return False
         return True
+
+    def respawn(self):
+        """Puts the ship back at the start position and makes it flash while protected"""
+        self._center_ship()
+        self.start_invulnerability(self.settings.respawn_invulnerable_time)
+
+    def give_shield(self):
+        """Gives the ship a shield if it doesnt have one. Returns True if one was given"""
+        if self.has_shield:
+            return False
+        self.has_shield = True
+        print("HUD => Shield: on")
+        return True
+
+    def reset_state(self):
+        """Resets the ship for a brand new game"""
+        self.has_shield = False
+        self.invulnerable_until = 0
+        self.moving_right = False
+        self.moving_left = False
+        self.moving_up = False
+        self.moving_down = False
+        self._center_ship()
