@@ -6,7 +6,7 @@ Such as sprites sizes, speed, angles and spawn rates.
 As well as spacing between entities
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 
-Date Updated: November 15, 2026
+Date Updated: November 29, 2026
 """
 from pathlib import Path
 
@@ -28,6 +28,16 @@ class Settings:
         self.ship_w = 40
         self.ship_h = 60
         self.ship_max_y = self.screen_h//2
+        self.ship_hitbox_shrink = 14
+
+        self.respawn_invulnerable_time = 2500
+        self.shield_break_invulnerable_time = 1000
+        self.flash_interval = 100
+
+        self.shield_color = (80, 255, 120)
+        self.shield_radius = 42
+
+        self.lives_cap_level = 3
 
         self.bullet_file = Path.cwd() / 'Assets' / 'images' / 'laserBlast.png'
         self.laser_sound = Path.cwd() / 'Assets' / 'sound' / 'laser.mp3'
