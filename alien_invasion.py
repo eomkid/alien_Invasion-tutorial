@@ -157,16 +157,19 @@ class AlienInvasion:
         print(f"HUD => Level {self.game_stats.level}")
         # M2: self.HUD.update_level()
 
-    # M2: def restart_game(self):
-    # M2:     self.settings.initialize_dynamic_settings()
-    # M2:     self.game_stats.reset_stats()
-    # M2:     self.HUD.update_scores()
-    # M2:     self._reset_level()
-    # M2:     self.pickups.reset()
-    # M2:     self.ship.arsenal.reset_ammo()
-    # M2:     self.ship._center_ship()
-    # M2:     self.game_active = True
-    # M2:     pygame.mouse.set_visible(False)
+    def restart_game(self):
+        """Resets everything for a brand new game"""
+        self.settings.initialize_dynamic_settings()
+        self.game_stats.reset_stats()
+        self.alien_fleet.create_fleet()
+        self.alien_fleet.enemy_bullets.empty()
+        self.asteroids.reset()
+        self.pickups.reset()
+        self.ship.arsenal.arsenal.empty()
+        self.ship.arsenal.reset_ammo()
+        self.ship.reset_state()
+        self.game_active = True
+        pygame.mouse.set_visible(False)
 
     def _update_screen(self):
         """Redraws everything on the screen and flips it to the new frame"""
