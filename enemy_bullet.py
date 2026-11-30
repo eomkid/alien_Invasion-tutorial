@@ -36,3 +36,20 @@ class EnemyBullet(Sprite):
         self.rect.midtop = position
         self.x = float(self.rect.x)
         self.y = float(self.rect.y)
+
+    @property
+    def hitbox(self):
+        """The rect used for collisions"""
+        return self.rect
+
+    def update(self):
+        """Moves the bullet along its direction of travel"""
+        speed = self.settings.enemy_bullet_speed
+        self.x += speed * math.sin(self.angle_rad)
+        self.y += speed * math.cos(self.angle_rad)
+        self.rect.x = int(self.x)
+        self.rect.y = int(self.y)
+
+    def draw_bullet(self):
+        """Draws the bullet to the screen"""
+        self.screen.blit(self.image, self.rect)
