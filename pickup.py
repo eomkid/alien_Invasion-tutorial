@@ -68,7 +68,7 @@ class PickupManager:
             weights.pop("life", None)
         if self.game.ship.has_shield:
             weights.pop("shield", None)
-        return random.choice(list(weights), weights=list(weights.values()))[0]
+        return random.choices(list(weights), weights=list(weights.values()))[0]
 
     def spawn_pickup(self, x=None, y=None, kind=None):
         """Spawns a single pickup. Any parameters not given are randomly assigned.
@@ -81,7 +81,7 @@ class PickupManager:
         if y is None:
             y = -self.settings.pickup_h
         if kind is None:
-            kind = random.choice(self.settings.pickup_kinds)
+            kind = self._choose_kind()
         self.pickups.add(Pickup(self.game, kind, x, y))
 
     def try_drop(self, x, y):
