@@ -49,17 +49,26 @@ class AlienFleet:
 
         self._create_rectangle_fleet(
             alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset)
+        self.reset_fire_timer()
 
     def _create_rectangle_fleet(self, alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset):
+        """Creates a gird of the aliens, giving each row its own health"""
         for row in range(fleet_h):
             for col in range(fleet_w):
                 current_x = alien_w * col + x_offset
                 current_y = alien_h * row + y_offset
                 if col % 2 == 0 or row % 2 == 0:
                     continue
-                self._create_alien(current_x, current_y)
+                health = self._health_for_row(row//2)
+                self._create_alien(current_x, current_y, health)
+
+    def _health_for_row(self, row_value):
+        """Returns the health for a visible row, counting the top row as 0"""
+        healths = self.settings.alien_row_health
+        return healths[min(row_value, len(healths) - 1)]
 
     def calculate_offset(self, alien_w, alien_h, screen_w, fleet_w, fleet_h):
+        """Works out how far to shift the fleet so it is centered"""
         half_screen = self.settings.screen_h//2
         fleet_horizontal_space = fleet_w * alien_w
         fleet_vertical_space = fleet_h * alien_h
@@ -68,6 +77,7 @@ class AlienFleet:
         return x_offset, y_offset
 
     def calculate_fleet_size(self, alien_w, screen_w, alien_h, screen_h):
+        """Works out howe many columns and rows of aliens fit on the screen"""
         fleet_w = (screen_w//alien_w)
         fleet_h = ((screen_h/2)//alien_h)
 
@@ -83,8 +93,9 @@ class AlienFleet:
 
         return int(fleet_w), int(fleet_h)
 
-    def _create_alien(self, current_x: int, current_y: int):
-        new_alien = Alien(self, current_x, current_y)
+    def _create_alien(self, current_x: int, current_y: int, health: int):
+        """Creates one alien and adds it ot the fleet"""
+        new_alien = Alien(self, current_x, current_y, health)
 
         self.fleet.add(new_alien)
 
