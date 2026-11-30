@@ -66,8 +66,7 @@ class Settings:
         self.asteroid_min_size = 30
         self.asteroid_max_size = 70
         self.asteroid_hitbox_ratio = 0.7
-        self.asteroid_color = (110, 95, 80)
-        self.asteroid_outline = (190, 170, 150)
+        self.asteroid_file = Path.cwd() / 'Assets' / 'images' / 'Asteroid_Brown.png'
 
         self.pickup_w = 30
         self.pickup_h = 30

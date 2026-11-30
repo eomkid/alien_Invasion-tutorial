@@ -8,7 +8,6 @@ Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 
 Date Updated: November 29, 2026
 """
-import math
 import random
 import pygame
 from pygame.sprite import Group, Sprite
@@ -46,20 +45,10 @@ class Asteroid(Sprite):
         self.y = float(self.rect.centery)
 
     def _make_image(self, size):
-        """Draws the asteroid"""
-        surface = pygame.Surface((size, size), pygame.SRCALPHA)
-        center = size / 2
-        sides = 10
-        points = []
-        for i in range(sides):
-            point_angle = 2 * math.pi * i / sides
-            radius = (size / 2) * random.uniform(0.7, 1.0)
-            points.append((center + radius * math.cos(point_angle),
-                           center + radius * math.sin(point_angle)))
-        pygame.draw.polygon(surface, self.settings.asteroid_color, points)
-        pygame.draw.polygon(
-            surface, self.settings.asteroid_outline, points, 3)
-        return surface
+        """Loads the asteroid image and scales it so it is sized correctly"""
+        image = pygame.image.load(self.settings.asteroid_file).convert_alpha()
+        width, height = image.get_size()
+        return pygame.transform.scale(image, (size, int(size * height/width)))
 
     @property
     def hitbox(self):
