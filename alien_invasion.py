@@ -155,24 +155,7 @@ class AlienInvasion:
         self.ship.arsenal.arsenal.empty()
 
         print(f"HUD => Level {self.game_stats.level}")
-
-        # update game stats level
-        # M2: self.game_stats.update_level()
-        # update HUD view
         # M2: self.HUD.update_level()
-
-    # M2: def _check_game_status(self):
-        # M2: if self.game_stats.ships_left > 0:
-        # M2:     self.game_stats.ships_left -= 1
-        # M2:     self._reset_level()
-        # M2:     sleep(.5)
-        # M2: else:
-        # M2:     self.game_active = False
-
-    # M2: def _reset_level(self):
-    # M2:     self.ship.arsenal.arsenal.empty()
-    # M2:     self.alien_fleet.fleet.empty()
-    # M2:     self.alien_fleet.create_fleet()
 
     # M2: def restart_game(self):
     # M2:     self.settings.initialize_dynamic_settings()
