@@ -42,7 +42,7 @@ class Alien(Sprite):
     def _update_image(self):
         """Builds the alien's image so its tint matches its current health
 
-        Also handles flash to indicate that the alien will fire"""
+        Also build the flash to indicate that the alien will fire"""
         tint = self.settings.alien_health_tints.get(
             self.health, (255, 255, 255))
         self.image = self.base_image.copy()
@@ -50,3 +50,26 @@ class Alien(Sprite):
 
         self.flash_image = self.image.copy()
         self.flash_image.fill((90, 90, 90), special_flags=pygame.BLEND_RGB_ADD)
+
+    @property
+    def hitbox(self):
+        """The rect for collisions"""
+        return self.rect
+
+    def take_hit(self, damage: int = 1):
+        """Removes health from the alien. Returns True if the alien is destroyed"""
+        self.health -= damage
+        if self.health <= 0:
+            self.kill()
+            return True
+        self._update_image()
+        return False
+
+    def draw_alien(self):
+        """Draws the alien, adjusting blinking when the enemy is about to fire """
+        if self.tracking:
+            blink = pygame.time.get_ticks() // self.settings.tracking_blink
+            if blink % 2 == 0:
+                self.screen.blit(self.flash_image, self.rect)
+                return
+        self.screen.blit(self.image, self.rect)
