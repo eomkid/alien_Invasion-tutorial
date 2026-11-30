@@ -2,32 +2,31 @@
 Program Name: Alien Invasion
 Author: Brandon Barrett
 Purpose: Main game runs the game loop for the
-free-moving ship, special weapon pickups, and stationary test targets.
-Some base systems like: fleet, HUD, scoring and buttons are commented out
-until Milestone 2.
+free-moving ship, special weapon pickups, the static fleet that fire back,
+asteroids, lives and level progression. Something are comment out as their
+not relevant to the current milestone
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 
-Date Updated: November 15, 2026
+Date Updated: November 29, 2026
 """
 import sys
 import pygame
 from settings import Settings
-# M2: from game_stats import GameStats
+from game_stats import GameStats
 from ship import Ship
 from arsenal import Arsenal
-# M2: from alien import Alien
-# M2: from alien_fleet import AlienFleet
-# M2: from time import sleep
+from alien_fleet import AlienFleet
+from asteroid import AsteroidManager
 # M2: from button import Button
 # M2: from hud import HUD
 from pickup import PickupManager
-from target import TargetField
 
 
 class AlienInvasion:
     """Overall class that manages the game's assets and behavior."""
 
     def __init__(self):
+        """Sets up pygame, the screen, sounds and every game object"""
         pygame.init()
         self.settings = Settings()
         self.settings.initialize_dynamic_settings()
@@ -40,7 +39,7 @@ class AlienInvasion:
         self.bg = pygame.transform.scale(
             self.bg, (self.settings.screen_w, self.settings.screen_h))
 
-        # M2: self.game_stats = GameStats(self)
+        self.game_stats = GameStats(self)
         # M2: self.HUD = HUD(self)
         self.running = True
         self.clock = pygame.time.Clock()
@@ -52,19 +51,19 @@ class AlienInvasion:
         self.impact_sound = pygame.mixer.Sound(self.settings.impact_sound)
         self.impact_sound.set_volume(0.7)
 
+        self.enemy_fire_sound = pygame.mixer.Sound(self.settings.laser_sound)
+        self.enemy_fire_sound.set_volume(.3)
+
         self.ship = Ship(self, Arsenal(self))
 
         self.pickups = PickupManager(self)
 
-        # Stationary targets: Standing in for fleet
-        self.targets = TargetField(self)
-
-        # M2: self.alien_fleet = AlienFleet(self)
-        # M2: self.alien_fleet.create_fleet()
+        self.alien_fleet = AlienFleet(self)
+        self.asteroids = AsteroidManager(self)
 
         # M2: self.play_button = Button(self, "Play")
-
         # As the play button is not need for M1 the game state is set to true for the time being
+
         self.game_active = True
         pygame.mouse.set_visible(False)
 
