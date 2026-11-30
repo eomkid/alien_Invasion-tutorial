@@ -97,6 +97,28 @@ class AlienInvasion:
             elif kind == "life":
                 self.game_stats.add_life()
 
+    def _check_player_hit(self):
+        """Check if the alien bullets or an asteroid hit the player and handles it"""
+        if self.ship.is_invulnerable():
+            return
+
+        bullet_hit = self.ship.check_hit(self.alien_fleet.enemy_bullets)
+        asteroid_hit = self.ship.check_hit(self.asteroids.asteroids)
+        if not (bullet_hit or asteroid_hit):
+            return
+
+        self.impact_sound.play()
+        self.impact_sound.fadeout(500)
+
+        if not self.ship.take_hit():
+            return
+
+        if self.game_stats.lose_life():
+            self._respawn_ship()
+        else:
+            self.game_active = False
+            print("HUD => Game Over - Press R to restart or Q to quit")
+
         # check collisions for ship
         # M2: if self.ship.check_collisions(self.alien_fleet.fleet):
         # M2:     self._check_game_status()
