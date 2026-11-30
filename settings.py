@@ -102,9 +102,18 @@ class Settings:
         self.spread_angle = 15
         self.ammo_per_pickup = {"spread": 5, "pierce": 3}
 
-        self.fleet_speed = 2
-        self.fleet_drop_speed = 40
+        self.enemy_fire_start_delay = 1500
+        self.enemy_fire_delay_min = 500
+        self.enemy_fire_delay_max = 3000
+        self.enemy_bullet_speed = 5
+        self.aimed_shot_chance = 0.3
+
         self.alien_points = 50
+
+        self.asteroid_spawn_min = 3000
+        self.asteroid_spawn_max = 7000
+        self.asteroid_speed_min = 2
+        self.asteroid_speed_max = 4
 
     def increase_difficulty(self):
         """Multiples some dynamic settings to allows for scaling difficulty"""
