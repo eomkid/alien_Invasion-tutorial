@@ -119,29 +119,43 @@ class AlienInvasion:
             self.game_active = False
             print("HUD => Game Over - Press R to restart or Q to quit")
 
-        # check collisions for ship
-        # M2: if self.ship.check_collisions(self.alien_fleet.fleet):
-        # M2:     self._check_game_status()
-            # substract a life if possible
+    def _respawn_ship(self):
+        """Clears dangers like asteroids and shots from the screen
+        and puts the ship back, with invulnerability for a short time"""
+        self.alien_fleet.enemy_bullets.empty()
+        self.asteroids.asteroids.empty()
+        self.ship.respawn()
 
-        # check collisions for aliens and bottom of screen
-        # M2: if self.alien_fleet.check_fleet_bottom():
-        # M2:     self._check_game_status()
+    def _check_projectile_hits(self):
+        """Checks the player's shots against aliens and asteroids"""
+        alien_hit, destroyed_alien = self.ship.arsenal.check_hits(
+            self.alien_fleet.fleet)
+        asteroid_hit, _ = self.ship.arsenal.check_hits(
+            self.asteroids.asteroids)
 
-        # check collisions of projectiles and the test target FIXME later after M1
-        collisions = self.ship.arsenal.check_hits(self.targets.targets)
-        if collisions:
+        if alien_hit or asteroid_hit:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
-            # M2: self.game_stats.update(collisions)
-            # M2: self.HUD.update_scores()
+            # self.game_stats.update(collisions)
+            # self.HUD.update_scores()
 
-        # Respawns targets once all are gone so the test doesnt require constant restarts
-        self.targets.respawn_if_cleared()
+        for alien in destroyed_alien:
+            self.pickups.try_drop(alien.rect.centerx, alien.rect.centery)
 
-        # M2: if self.alien_fleet.check_destroyed_status():
-        # M2: self._reset_level()
-        # M2: self.settings.increase_difficulty()
+    def _check_level_cleared(self):
+        """Starts the next level at a slightly higher difficulty
+        once all aliens are defeated"""
+        if not self.alien_fleet.check_destroyed_status():
+            return
+        self.game_stats.update_level()
+        self.settings.increase_difficulty()
+        self.alien_fleet.create_fleet()
+        self.alien_fleet.enemy_bullets.empty()
+        self.asteroids.reset()
+        self.ship.arsenal.arsenal.empty()
+
+        print(f"HUD => Level {self.game_stats.level}")
+
         # update game stats level
         # M2: self.game_stats.update_level()
         # update HUD view
