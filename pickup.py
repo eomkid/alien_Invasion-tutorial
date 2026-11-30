@@ -84,6 +84,11 @@ class PickupManager:
             kind = random.choice(self.settings.pickup_kinds)
         self.pickups.add(Pickup(self.game, kind, x, y))
 
+    def try_drop(self, x, y):
+        """Gives an alien a chance to produce a drop when it killed at its location"""
+        if random.random() < self.settings.alien_drop_chance:
+            self.spawn_pickup(x, y)
+
     def update(self):
         """Spawns the pickups on a timer, moves them, and removes any that fall off the screen"""
         now = pygame.time.get_ticks()
