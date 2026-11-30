@@ -88,3 +88,55 @@ class Asteroid(Sprite):
     def draw_asteroid(self):
         """Draws the asteroid to the screen"""
         self.screen.blit(self.image, self.rect)
+
+
+class AsteroidManager:
+    """Controls asteroids, spawning them on a random timer, moving and drawing them"""
+
+    def __init__(self, game: 'AlienInvasion') -> None:
+        """Sets up an empty asteroid group and the first spawn time"""
+        self.game = game
+        self.settings = game.settings
+        self.asteroids = pygame.sprite.Group()
+        self.next_spawn = 0
+        self._schedule_next_spawn()
+
+    def _schedule_next_spawn(self):
+        """Picks a random time in the future for the next asteroid"""
+        delay = random.randint(int(self.settings.asteroid_spawn_min),
+                               int(self.settings.asteroid_spawn_max))
+        self.next_spawn = pygame.time.get_ticks() + delay
+
+    def spawn_asteroid(self):
+        """Spawns one asteroid with a random size, speed, drift and spin"""
+        size = random.randint(self.settings.asteroid_min_size,
+                              self.settings.asteroid_max_size)
+        x = random.randint(size // 2, self.settings.screen_w - size // 2)
+        speed = random.uniform(self.settings.asteroid_speed_min,
+                               self.settings.asteroid_speed_max)
+        drift = random.uniform(-1, 1)
+        spin = random.uniform(-3, 3)
+        self.asteroids.add(Asteroid(self.game, x, size, speed, drift, spin))
+
+    def update(self):
+        """Spawns on the timer, moves the asteroids and removes ones that left the screen"""
+        if pygame.time.get_ticks() >= self.next_spawn:
+            self.spawn_asteroid()
+            self._schedule_next_spawn()
+
+        self.asteroids.update()
+        for asteroid in self.asteroids.copy():
+            if (asteroid.rect.top >= self.settings.screen_h
+                    or asteroid.rect.right < -50
+                    or asteroid.rect.left > self.settings.screen_w + 50):
+                self.asteroids.remove(asteroid)
+
+    def draw(self):
+        """Draws every asteroid"""
+        for asteroid in self.asteroids:
+            asteroid.draw_asteroid()
+
+    def reset(self):
+        """Clears all asteroids and restarts the spawn timer"""
+        self.asteroids.empty()
+        self._schedule_next_spawn()
