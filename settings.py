@@ -75,8 +75,8 @@ class Settings:
         self.pickup_kinds = ["spread", "pierce"]
         self.pickup_weights = {"spread": 10,
                                "pierce": 8, "shield": 1, "life": 1}
-        self.pickup_colors = {"spread": (0, 200, 255), "pierce": (
-            255, 140, 0), "shield": (80, 255, 120), "life": (255, 80, 160)}
+        self.pickup_colors = {"spread": (145, 0, 255), "pierce": (
+            255, 140, 0), "shield": (0, 169, 255), "life": (255, 0, 0)}
 
         self.button_w = 200
         self.button_l = 50
