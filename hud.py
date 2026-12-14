@@ -186,7 +186,7 @@ class HUD:
                 self.screen.blit(self.life_image, (current_x, current_y))
             else:
                 self.screen.blit(self.empty_life_image, (current_x, current_y))
-            current_x += self.life_rect.width + self.padding
+            current_x += self.life_rect.width + self.settings.life_gap
 
     def draw(self):
         self.update()

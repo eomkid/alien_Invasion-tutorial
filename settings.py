@@ -52,7 +52,7 @@ class Settings:
         self.shield_break_invulnerable_time = 1000
         self.flash_interval = 100
 
-        self.shield_color = (80, 255, 120)
+        self.shield_color = (0, 169, 255)
         self.shield_radius = 42
 
         self.lives_cap_level = 3

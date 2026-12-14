@@ -169,8 +169,6 @@ class AlienInvasion:
         self.asteroids.reset()
         self.ship.arsenal.arsenal.empty()
 
-        self.HUD.update_level()
-
     def pause_game(self):
         """Pauses the game, it's timers and shows the pause screen"""
         self.game_state = PAUSED
@@ -256,7 +254,6 @@ class AlienInvasion:
 
         if event.key == pygame.K_q:
             self._quit_game()
-            self.game_stats.save_scores()
             return
 
         if event.key == pygame.K_ESCAPE:
@@ -264,10 +261,8 @@ class AlienInvasion:
                 self.pause_game()
             elif self.game_state == PAUSED:
                 self.resume_game()
-
-        if event.key == pygame.K_r:
-            self.start_new_game()
             return
+
         if self.game_state != PLAYING:
             return
 
