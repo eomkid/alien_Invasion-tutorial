@@ -26,3 +26,16 @@ def now(self):
     if self.paused_started is not None:
         current_time = self.paused_started
     return current_time - self.paused_total
+
+
+def paused(self):
+    """Freezes the clock at the current time"""
+    if self.paused_started == None:
+        self.paused_started = pygame.time.get_ticks()
+
+
+def resume(self):
+    """Unfreezes the clock and adds the time spent paused to the total to subtract"""
+    if self.paused_started is not None:
+        self.paused_total += pygame.time.get_ticks() - self.paused_started
+        self.paused_started = None
