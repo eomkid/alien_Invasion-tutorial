@@ -79,6 +79,24 @@ class HUD:
         self.control_width = key_width + self.settings.control_gap + action_width
         self.control_line_height = self.small_font.get_linesize() + 4
 
+    def update(self):
+        """Only updates the displayed text when a value changes"""
+        stats = self.game_stats
+        scores = (stats.score, stats.max_score, stats.hi_score)
+        if scores != self._last_scores:
+            self.update_scores()
+            self._last_scores = scores
+
+        if stats.level != self._last_level:
+            self.update_level()
+            self._last_level = stats.level
+
+        loadout = self._get_loadout()
+        if loadout != self._last_loadout:
+            self._update_weapon_text()
+            self._update_shield_text()
+            self._last_loadout = loadout
+
     def update_scores(self):
         self._update_max_score()
         self._update_score()
