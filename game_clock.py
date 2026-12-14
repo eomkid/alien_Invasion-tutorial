@@ -7,3 +7,14 @@ while the game is paused.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 Date Updated: December 13, 2026
 """
+
+import pygame
+
+
+class GameClock:
+    """A clock that stops counting when the game is paused"""
+
+    def __init__(self):
+        """Starts the clock with no paused time stored"""
+        self.paused_total = 0
+        self.paused_started = None
