@@ -109,6 +109,7 @@ class Settings:
         self.aimed_shot_chance = 0.3
 
         self.alien_points = 50
+        self.asteroid_points = 25
 
         self.asteroid_spawn_min = 3000
         self.asteroid_spawn_max = 7000

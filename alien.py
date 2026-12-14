@@ -37,6 +37,7 @@ class Alien(Sprite):
         self.rect.y = int(y)
 
         self.health = health
+        self.points = self.settings.alien_points * health
         self.tracking = False
         self._update_image()
 

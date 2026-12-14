@@ -38,6 +38,8 @@ class Asteroid(Sprite):
         else:
             self.health = 3
 
+        self.points = self.settings.asteroid_points * self.health
+
         self.base_image = self._make_image(size)
         self.image = self.base_image
         self.rect = self.image.get_rect(center=(int(x), -size))
