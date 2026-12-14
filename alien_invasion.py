@@ -3,8 +3,7 @@ Program Name: Alien Invasion
 Author: Brandon Barrett
 Purpose: Main game runs the game loop for the
 free-moving ship, special weapon pickups, the static fleet that fire back,
-asteroids, lives and level progression. Something are comment out as their
-not relevant to the current milestone
+asteroids, lives and level progression.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 
 Date Updated: December 13, 2026

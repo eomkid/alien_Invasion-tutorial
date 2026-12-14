@@ -1,7 +1,7 @@
 """
 Program Name: Alien Invasion
 Author: Brandon Barrett
-Purpose: Tracks the players lives and level. The most lives the player
+Purpose: Tracks the players lives and level and score. The most lives the player
 can hold grows with the number of levels completed in a run.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 Date Updated: December 13, 2026
@@ -51,7 +51,7 @@ class GameStats():
             print(f"File Not Found:{e}")
 
     def reset_stats(self):
-        """Resets lives, score and level for a new game and shows the starting lives"""
+        """Resets lives, score and level for a new game"""
         self.ships_left = self.settings.starting_ship_count
         self.score = 0
         self.level = 1

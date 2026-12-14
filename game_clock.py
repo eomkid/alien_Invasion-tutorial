@@ -28,7 +28,7 @@ class GameClock:
 
     def paused(self):
         """Freezes the clock at the current time"""
-        if self.paused_started == None:
+        if self.paused_started is not None:
             self.paused_started = pygame.time.get_ticks()
 
     def resume(self):

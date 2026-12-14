@@ -104,11 +104,13 @@ class HUD:
         return (arsenal.selected_weapon, tuple(arsenal.ammo.values()), ship.has_shield)
 
     def update_scores(self):
+        """Calls for all scores to be updated"""
         self._update_max_score()
         self._update_score()
         self._update_hi_score()
 
     def _update_score(self):
+        """Updates score"""
         score_str = f"Score: {self.game_stats.score: ,.0f}"
         self.score_image = self.font.render(
             score_str, True, self.settings.text_color, None)
@@ -117,6 +119,7 @@ class HUD:
         self.score_rect.top = self.max_score_rect.bottom + self.padding
 
     def _update_max_score(self):
+        """Updates max score"""
         max_score_str = f"Max-Score: {self.game_stats.max_score: ,.0f}"
         self.max_score_image = self.font.render(
             max_score_str, True, self.settings.text_color, None)
@@ -125,6 +128,7 @@ class HUD:
         self.max_score_rect.top = self.padding
 
     def _update_hi_score(self):
+        """Updates hiscore"""
         hi_score_str = f"Hi-Score: {self.game_stats.hi_score: ,.0f}"
         self.hi_score_image = self.font.render(
             hi_score_str, True, self.settings.text_color, None)
@@ -132,6 +136,7 @@ class HUD:
         self.hi_score_rect.midtop = (self.boundaries.centerx, self.padding)
 
     def update_level(self):
+        """Updates level display"""
         level_str = f"Level: {self.game_stats.level: ,.0f}"
         self.level_image = self.font.render(
             level_str, True, self.settings.text_color, None)
@@ -189,6 +194,7 @@ class HUD:
             current_x += self.life_rect.width + self.settings.life_gap
 
     def draw(self):
+        """Draws the scores, levels, lives, weapons and shield during gameplay"""
         self.update()
         self.screen.blit(self.hi_score_image, self.hi_score_rect)
         self.screen.blit(self.max_score_image, self.max_score_rect)
