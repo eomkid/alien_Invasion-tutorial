@@ -199,3 +199,22 @@ class HUD:
         self.screen.blit(self.weapon_list_image, self.weapon_list_rect)
         if self.shield_image is not None:
             self.screen.blit(self.shield_image, self.shield_rect)
+
+    def _draw_centered_text(self, text, y_offset, font, color):
+        """Draws text centered across the screen"""
+        image = font.render(text, True, color, None)
+        rect = image.get_rect()
+        rect.center = (self.boundaries.centerx,
+                       self.boundaries.centery + y_offset)
+        self.screen.blit(image, rect)
+
+    def draw_controls(self):
+        """Draws the list of keys and what they do in the bottom right"""
+        left = self.boundaries.right - self.padding - self.control_width
+        top = (self.boundaries.bottom - self.padding
+               - self.control_line_height * len(self.control_lines))
+        for index, (key_image, action_image) in enumerate(self.control_lines):
+            y = top + index * self.control_line_height
+            self.screen.blit(key_image, (left, y))
+            self.screen.blit(
+                action_image, (left + self.control_key_width + self.settings.control_gap, y))
