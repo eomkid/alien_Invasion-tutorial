@@ -19,7 +19,10 @@ if TYPE_CHECKING:
 
 
 class HUD:
+    """The HUD of the game, shows lives, level, scores, weapons, shields and any screen text"""
+
     def __init__(self, game):
+        """Initializes the fonts and images to be rendered on the screen"""
         self.game = game
         self.settings = game.settings
         self.screen = game.screen
@@ -27,16 +30,32 @@ class HUD:
         self.game_stats = game.game_stats
         self.font = pygame.font.Font(
             self.settings.font_file, self.settings.HUD_font_size)
+        self.small_font = pygame.font.Font(
+            self.settings.font_file, self.settings.HUD_small_font_size)
+        self.title_font = pygame.font.Font(
+            self.settings.font_file, self.settings.title_font_size)
         self.padding = 20
-        self.update_scores()
+
         self._setup_life_image()
-        self.update_level()
+        self._setup_overlay()
+        self._prep_controls()
+
+        self._last_scores = None
+        self._last_level = None
+        self._last_loadout = None
+        self.update()
 
     def _setup_life_image(self):
-        self.life_image = pygame.image.load(self.settings.ship_file)
+        """Loads the small ship icon for lives and a faded version for empty slots"""
+        self.life_image = pygame.image.load(
+            self.settings.ship_file).convert_alpha()
         self.life_image = pygame.transform.scale(
-            self.life_image, (self.settings.ship_w, self.settings.ship_h))
+            self.life_image, (self.settings.life_w, self.settings.life_h))
         self.life_rect = self.life_image.get_rect()
+
+        self.empty_life_image = self.life_image.copy()
+        self.empty_life_image.fill(
+            (255, 255, 255, self.settings.empty_life_backdrop), special_flags=pygame.BLEND_RGBA_MULT)
 
     def update_scores(self):
         self._update_max_score()
