@@ -7,7 +7,7 @@ asteroids, lives and level progression. Something are comment out as their
 not relevant to the current milestone
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 
-Date Updated: November 29, 2026
+Date Updated: December 13, 2026
 """
 import sys
 import pygame
@@ -17,9 +17,15 @@ from ship import Ship
 from arsenal import Arsenal
 from alien_fleet import AlienFleet
 from asteroid import AsteroidManager
-# M2: from button import Button
-# M2: from hud import HUD
+from button import Button
+from hud import HUD
 from pickup import PickupManager
+from game_clock import GameClock
+
+MENU = "Menu"
+PLAYING = "Playing"
+PAUSED = "Paused"
+GAME_OVER = "Game Over"
 
 
 class AlienInvasion:
@@ -30,6 +36,8 @@ class AlienInvasion:
         pygame.init()
         self.settings = Settings()
         self.settings.initialize_dynamic_settings()
+
+        self.game_clock = GameClock()
 
         self.screen = pygame.display.set_mode(
             (self.settings.screen_w, self.settings.screen_h))
