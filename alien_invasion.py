@@ -69,8 +69,9 @@ class AlienInvasion:
         self.alien_fleet = AlienFleet(self)
         self.asteroids = AsteroidManager(self)
 
-        # M2: self.play_button = Button(self, "Play")
-        # As the play button is not need for M1 the game state is set to true for the time being
+        self.play_button = Button(self, "Play")
+        self.resume_button = Button(self, "Resume")
+        self.restart_button = Button(self, "Restart")
 
         self.game_state = PLAYING
         pygame.mouse.set_visible(False)
@@ -222,13 +223,21 @@ class AlienInvasion:
                 self._check_keydown_events(event)
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
-            # elif event.type == pygame.MOUSEBUTTONDOWN:
-            #   self._check_button_clicked()
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                self._check_button_clicked()
 
-    # def _check_button_clicked(self):
-    #    mouse_pos = pygame.mouse.get_pos()
-    #    if self.play_button.check_click(mouse_pos):
-    #        self.start_new_game()
+    def _check_button_clicked(self):
+        """Checks the game state that current button belongs too and acts according based on the state"""
+        mouse_pos = pygame.mouse.get_pos()
+        if self.game_stats == MENU:
+            if self.play_button.check_click(mouse_pos):
+                self.start_new_game()
+        elif self.game_state == PAUSED:
+            if self.play_button.check_click(mouse_pos):
+                self.resume_game()
+        elif self.game_state == GAME_OVER:
+            if self.play_button.check_click(mouse_pos):
+                self.start_new_game()
 
     def _check_keydown_events(self, event):
         """Responds to keys press and other game events"""
