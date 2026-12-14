@@ -57,6 +57,28 @@ class HUD:
         self.empty_life_image.fill(
             (255, 255, 255, self.settings.empty_life_backdrop), special_flags=pygame.BLEND_RGBA_MULT)
 
+    def _setup_overlay(self):
+        """Builds a see through dark later drawn over the screen when the game is pause or on the game over screen"""
+        self.overlay = pygame.Surface(self.boundaries.size, pygame.SRCALPHA)
+        self.overlay.fill((0, 0, 0, self.settings.overlay_alpha))
+
+    def _prep_controls(self):
+        """Displays a list of the controls on the menu and pause screen"""
+        self.control_lines = []
+        key_width = 0
+        action_width = 0
+        for key, action in self.settings.controls:
+            key_image = self.small_font.render(
+                key, True, self.settings.control_color, None)
+            action_image = self.small_font.render(
+                action, True, self.settings.text_color, None)
+            self.control_lines.append((key_image, action_image))
+            key_width = max(key_width, key_image.get_width())
+            action_width = max(action_width, action_image.get_width())
+        self.control_key_width = key_width
+        self.control_width = key_width + self.settings.control_gap + action_width
+        self.control_line_height = self.small_font.get_linesize() + 4
+
     def update_scores(self):
         self._update_max_score()
         self._update_score()

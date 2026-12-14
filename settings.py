@@ -24,23 +24,23 @@ class Settings:
         self.difficulty_scale = 1.1
         self.scores_file = Path.cwd() / 'Assets' / 'file' / 'scores.json'
 
-        title = "Space Police"
-        title_font_size = 72
-        HUD_small_font_size = 16
+        self.title = "Space Police"
+        self.title_font_size = 72
+        self.HUD_small_font_size = 16
 
-        life_w = 24
-        life_h = 36
-        life_gap = 8
-        empty_life_backdrop = 70
+        self.life_w = 24
+        self.life_h = 36
+        self.life_gap = 8
+        self.empty_life_backdrop = 70
 
-        overlay_alpha = 150
-        control_color = (255, 215, 0)
-        control_gap = 16
+        self.overlay_alpha = 150
+        self.control_color = (255, 215, 0)
+        self.control_gap = 16
 
-        new_hi_score_color = (255, 215, 0)
+        self.new_hi_score_color = (255, 215, 0)
 
-        controls = {"Arrow Keys": "Move", "Space": "Fires", "X": "Fires Special",
-                    "C": "Cycles Weapons", "ESC": "Pauses", "Q": "Quits"}
+        self.controls = {"Arrow Keys": "Move", "Space": "Fires", "X": "Fires Special",
+                         "C": "Cycles Weapons", "ESC": "Pauses", "Q": "Quits"}
 
         self.ship_file = Path.cwd() / 'Assets' / 'images' / 'ship2(no bg).png'
         self.ship_w = 40
