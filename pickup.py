@@ -10,8 +10,8 @@ Date Updated: November 29, 2026
 """
 import pygame
 import random
-from pygame.sprite import Group, Sprite
-from typing import TYPE_CHECKING, Any
+from pygame.sprite import Sprite
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
