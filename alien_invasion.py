@@ -137,18 +137,20 @@ class AlienInvasion:
 
     def _check_projectile_hits(self):
         """Checks the player's shots against aliens and asteroids"""
-        alien_hit, destroyed_alien = self.ship.arsenal.check_hits(
+        alien_hit, destroyed_aliens = self.ship.arsenal.check_hits(
             self.alien_fleet.fleet)
-        asteroid_hit, _ = self.ship.arsenal.check_hits(
+        asteroid_hit, destroyed_asteroids = self.ship.arsenal.check_hits(
             self.asteroids.asteroids)
 
         if alien_hit or asteroid_hit:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
-            # self.game_stats.update(collisions)
-            # self.HUD.update_scores()
 
-        for alien in destroyed_alien:
+        destroyed = destroyed_aliens + destroyed_asteroids
+        if destroyed:
+            self.game_stats.update(destroyed)
+
+        for alien in destroyed_aliens:
             self.pickups.try_drop(alien.rect.centerx, alien.rect.centery)
 
     def _check_level_cleared(self):
