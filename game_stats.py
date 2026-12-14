@@ -23,20 +23,21 @@ class GameStats():
         self.game = game
         self.settings = game.settings
         self.max_score = 0
-        # self.init_saved_scores()
+        self.init_saved_scores()
         self.reset_stats()
 
     def init_saved_scores(self):
         """Loads the hiscore from a saved file, creating the file if needed"""
         self.path = self.settings.scores_file
-        if self.path.exists() and self.path.stat().st_size > 20:
-            contents = self.path.read_text()
-            scores = json.loads(contents)
-            self.hi_score = scores.get('hi_score', 0)
+        self.hi_score = 0
+        if self.path.exists():
+            try:
+                scores = json.loads(self.path.read_text())
+                self.hi_score = scores.get('hi_score', 0)
+            except (ValueError, OSError):
+                self.hi_score = 0
         else:
-            self.hi_score = 0
             self.save_scores()
-            # save the file
 
     def save_scores(self):
         """Saves hiscore to the score file"""
