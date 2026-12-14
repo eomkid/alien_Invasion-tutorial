@@ -1,3 +1,12 @@
+"""
+Program Name: Alien Invasion
+Author: Brandon Barrett
+Purpose: Creates the button used for the Play, Resume and Restart buttons.
+A button is a filled in rectangle with respective text associated with it's
+action and that checks for mouse click events.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: December 12, 2026
+"""
 import pygame.font
 
 from typing import TYPE_CHECKING
