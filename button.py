@@ -16,27 +16,36 @@ if TYPE_CHECKING:
 
 
 class Button:
+    """A clickable button with text, place in the center of the screen"""
+
     def __init__(self, game: "AlienInvasion", msg):
+        """Creates a button around the message (msg) using the font"""
         self.game = game
         self.screen = game.screen
         self.boundaries = game.screen.get_rect()
         self.settings = game.settings
         self.font = pygame.font.Font(
             self.settings.font_file, self.settings.button_font_size)
-        self.rect = pygame.Rect(
-            0, 0, self.settings.button_w, self.settings.button_h)
-        self.rect.center = self.boundaries.center
         self._prep_msg(msg)
 
     def _prep_msg(self, msg):
         self.msg_image = self.font.render(
             msg, True, self.settings.text_color, None)
         self.msg_image_rect = self.msg_image.get_rect()
+        spacing = self.settings.button_spacing
+        width = max(self.settings.button_w,
+                    self.msg_image_rect.width + spacing * 2)
+        height = max(self.settings.button_h,
+                     self.msg_image_rect.height + spacing)
+        self.rect = pygame.Rect(0, 0, width, height)
+        self.rect.center = self.boundaries.center
         self.msg_image_rect.center = self.rect.center
 
     def draw(self):
+        """Draws the button and its messages onto the screen"""
         self.screen.fill(self.settings.button_color, self.rect)
         self.screen.blit(self.msg_image, self.msg_image_rect)
 
     def check_click(self, mouse_pos):
+        """Returns true, if the mouse is inside the button"""
         return self.rect.collidepoint(mouse_pos)

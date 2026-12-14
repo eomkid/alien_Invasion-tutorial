@@ -81,6 +81,7 @@ class Settings:
         self.button_w = 200
         self.button_h = 50
         self.button_color = (0, 135, 50)
+        self.button_spacing = 20
 
         self.text_color = (255, 255, 255)
         self.button_font_size = 48
