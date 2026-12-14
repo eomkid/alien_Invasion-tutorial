@@ -72,14 +72,14 @@ class AlienInvasion:
         # M2: self.play_button = Button(self, "Play")
         # As the play button is not need for M1 the game state is set to true for the time being
 
-        self.game_active = True
+        self.game_state = PLAYING
         pygame.mouse.set_visible(False)
 
     def run_game(self):
         """Runs the main game"""
         while self.running:
             self._check_events()
-            if self.game_active:
+            if self.game_state == PLAYING:
                 self.ship.update()
                 self.pickups.update()
                 self.alien_fleet.update_fleet()
@@ -124,7 +124,7 @@ class AlienInvasion:
         if self.game_stats.lose_life():
             self._respawn_ship()
         else:
-            self.game_active = False
+            self.game_state = GAME_OVER
             print("HUD => Game Over - Press R to restart or Q to quit")
 
     def _respawn_ship(self):
@@ -176,7 +176,7 @@ class AlienInvasion:
         self.ship.arsenal.arsenal.empty()
         self.ship.arsenal.reset_ammo()
         self.ship.reset_state()
-        self.game_active = True
+        self.game_state = PLAYING
         pygame.mouse.set_visible(False)
 
     def _update_screen(self):
@@ -228,7 +228,7 @@ class AlienInvasion:
         if event.key == pygame.K_r:
             self.restart_game()
             return
-        if not self.game_active:
+        if self.game_state != PLAYING:
             return
 
         if event.key == pygame.K_RIGHT:
