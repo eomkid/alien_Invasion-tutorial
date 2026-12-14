@@ -166,6 +166,17 @@ class HUD:
         self.weapon_rect.left = self.padding
         self.weapon_rect.bottom = self.weapon_list_rect.top - 6
 
+    def _update_shield_text(self):
+        """Renders 'Shield Active' above the weapon text, only while there is a shield"""
+        if self.game.ship.has_shields:
+            self.shield_image = self.font.render(
+                "SHIELD ACTIVE", True, self.settings.shield_color, None)
+            self.shield_rect = self.shield_image.get_rect()
+            self.shield_rect.left = self.padding
+            self.shield_rect.bottom = self.weapon_rect.top - 10
+        else:
+            self.shield_image = None
+
     def _draw_lives(self):
         current_x = self.padding
         current_y = self.padding
