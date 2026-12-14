@@ -97,6 +97,12 @@ class HUD:
             self._update_shield_text()
             self._last_loadout = loadout
 
+    def _get_loadout(self):
+        """Checks with the arsenal to see what current weapon and shield status of the ship"""
+        ship = self.game.ship
+        arsenal = ship.arsenal
+        return (arsenal.selected_weapon, tuple(arsenal.ammo.values()), ship.has_shield)
+
     def update_scores(self):
         self._update_max_score()
         self._update_score()
@@ -132,6 +138,33 @@ class HUD:
         self.level_rect = self.level_image.get_rect()
         self.level_rect.left = self.padding
         self.level_rect.top = self.life_rect.bottom + self.padding
+
+    def _update_weapon_text(self):
+        """Renders the selected weapon and the ammo of every weapon.
+        The selected weapon is the large line and the small line lists every
+        weapon with the selected one in brackets"""
+        arsenal = self.game.ship.arsenal
+        selected = arsenal.selected_weapon
+        if arsenal.ammo[selected] > 0:
+            weapon_str = f"Weapon: {selected.title()} x{arsenal.ammo[selected]}"
+        else:
+            weapon_str = "Weapon: None"
+        self.weapon_image = self.font.render(
+            weapon_str, True, self.settings.text_color, None)
+        parts = []
+        for kind, ammo in arsenal.ammo.items():
+            label = f"{kind.title()}: {ammo}"
+            if kind == selected and ammo > 0:
+                label = f"[{label}]"
+            parts.append(label)
+        self.weapon_list_image = self.small_font.render(
+            "  ".join(parts), True, self.settings.text_color, None)
+        self.weapon_list_rect = self.weapon_list_image.get_rect()
+        self.weapon_list_rect.left = self.padding
+        self.weapon_list_rect.bottom = self.boundaries.bottom - self.padding
+        self.weapon_rect = self.weapon_image.get_rect()
+        self.weapon_rect.left = self.padding
+        self.weapon_rect.bottom = self.weapon_list_rect.top - 6
 
     def _draw_lives(self):
         current_x = self.padding
