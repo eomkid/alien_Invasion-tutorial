@@ -88,7 +88,6 @@ class Arsenal:
         if self.ammo[self.selected_weapon] == 0:
             self.selected_weapon = kind
         self.ammo[kind] += self.settings.ammo_per_pickup[kind]
-        print(f"HUD => ammo: {self.ammo}, Selected: {self.selected_weapon}")
 
     def cycle_weapon(self):
         """Switch to the next special weapon that has ammo left."""
@@ -99,7 +98,6 @@ class Arsenal:
             if self.ammo[candidate] > 0:
                 self.selected_weapon = candidate
                 break
-        print(f"HUD => Weapon Selected: {self.selected_weapon}")
 
     def fire_special(self):
         """Fire the selected special weapon. Returns True if it fired"""
@@ -114,7 +112,6 @@ class Arsenal:
         self.ammo[self.selected_weapon] -= 1
         if self.ammo[self.selected_weapon] == 0:
             self.cycle_weapon()
-        print(f"HUD => ammo: {self.ammo}, Selected: {self.selected_weapon}")
         return True
 
     def _fire_spread(self):
