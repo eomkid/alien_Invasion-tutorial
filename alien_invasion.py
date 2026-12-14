@@ -48,7 +48,7 @@ class AlienInvasion:
             self.bg, (self.settings.screen_w, self.settings.screen_h))
 
         self.game_stats = GameStats(self)
-        # M2: self.HUD = HUD(self)
+        self.HUD = HUD(self)
         self.running = True
         self.clock = pygame.time.Clock()
 
@@ -73,8 +73,8 @@ class AlienInvasion:
         self.resume_button = Button(self, "Resume")
         self.restart_button = Button(self, "Restart")
 
-        self.game_state = PLAYING
-        pygame.mouse.set_visible(False)
+        self.game_state = MENU
+        pygame.mouse.set_visible(True)
 
     def run_game(self):
         """Runs the main game"""
@@ -195,15 +195,22 @@ class AlienInvasion:
     def _update_screen(self):
         """Redraws everything on the screen and flips it to the new frame"""
         self.screen.blit(self.bg, (0, 0))
-        self.asteroids.draw()
-        self.alien_fleet.draw()
-        self.pickups.draw()
-        self.ship.draw()
-        # self.HUD.draw()
+        if self.game_state != MENU:
+            self.asteroids.draw()
+            self.alien_fleet.draw()
+            self.pickups.draw()
+            self.ship.draw()
+            self.HUD.draw()
 
-        # if not self.game_active:
-        #     self.play_button.draw()
-        #     pygame.mouse.set_visible(True)
+        if self.game_state == MENU:
+            self.HUD.draw_menu()
+            self.play_button.draw()
+        elif self.game_state == PAUSED:
+            self.HUD.draw_pause()
+            self.resume_button.draw()
+        elif self.game_state == GAME_OVER:
+            self.HUD.draw_game_over()
+            self.restart_button.draw()
 
         pygame.display.flip()
 
