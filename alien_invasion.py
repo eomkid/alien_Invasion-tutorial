@@ -177,7 +177,7 @@ class AlienInvasion:
         self.game_state = PLAYING
         pygame.mouse.set_visible(False)
 
-    def restart_game(self):
+    def start_new_game(self):
         """Resets everything for a brand new game"""
         self.settings.initialize_dynamic_settings()
         self.game_stats.reset_stats()
@@ -228,7 +228,7 @@ class AlienInvasion:
     # def _check_button_clicked(self):
     #    mouse_pos = pygame.mouse.get_pos()
     #    if self.play_button.check_click(mouse_pos):
-    #        self.restart_game()
+    #        self.start_new_game()
 
     def _check_keydown_events(self, event):
         """Responds to keys press and other game events"""
@@ -245,7 +245,7 @@ class AlienInvasion:
                 self.resume_game()
 
         if event.key == pygame.K_r:
-            self.restart_game()
+            self.start_new_game()
             return
         if self.game_state != PLAYING:
             return
