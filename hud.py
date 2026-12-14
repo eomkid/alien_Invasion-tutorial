@@ -178,15 +178,24 @@ class HUD:
             self.shield_image = None
 
     def _draw_lives(self):
+        """Draws a bright ship for every life and a faded one for each empty slot"""
         current_x = self.padding
         current_y = self.padding
-        for _ in range(self.game_stats.ships_left):
-            self.screen.blit(self.life_image, (current_x, current_y))
+        for slot in range(self.game_stats.max_ships):
+            if slot < self.game_stats.ships_left:
+                self.screen.blit(self.life_image, (current_x, current_y))
+            else:
+                self.screen.blit(self.empty_life_image, (current_x, current_y))
             current_x += self.life_rect.width + self.padding
 
     def draw(self):
+        self.update()
         self.screen.blit(self.hi_score_image, self.hi_score_rect)
         self.screen.blit(self.max_score_image, self.max_score_rect)
         self.screen.blit(self.score_image, self.score_rect)
         self.screen.blit(self.level_image, self.level_rect)
         self._draw_lives()
+        self.screen.blit(self.weapon_image, self.weapon_rect)
+        self.screen.blit(self.weapon_list_image, self.weapon_list_rect)
+        if self.shield_image is not None:
+            self.screen.blit(self.shield_image, self.shield_rect)
