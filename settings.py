@@ -79,7 +79,7 @@ class Settings:
             255, 140, 0), "shield": (0, 169, 255), "life": (255, 0, 0)}
 
         self.button_w = 200
-        self.button_l = 50
+        self.button_h = 50
         self.button_color = (0, 135, 50)
 
         self.text_color = (255, 255, 255)
@@ -131,4 +131,4 @@ class Settings:
         self.asteroid_spawn_max = max(
             3500, self.asteroid_spawn_max / self.difficulty_scale)
         self.asteroid_speed_min *= self.difficulty_scale
-        self.asteroid_spawn_max *= self.difficulty_scale
+        self.asteroid_speed_max *= self.difficulty_scale

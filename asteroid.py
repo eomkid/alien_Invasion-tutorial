@@ -70,7 +70,7 @@ class Asteroid(Sprite):
         """Moves the asteroid down, drifts it sidewats and spins it"""
         self.y += self.speed
         self.x += self.drift
-        self.angle = (self.angle + self.spin) % 300
+        self.angle = (self.angle + self.spin) % 360
         self.image = pygame.transform.rotate(self.base_image, self.angle)
         self.rect = self.image.get_rect(center=(int(self.x), int(self.y)))
 
