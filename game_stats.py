@@ -66,14 +66,9 @@ class GameStats():
         levels_completed = self.level - 1
         return (self.settings.starting_ship_count + levels_completed//self.settings.lives_cap_level)
 
-    def print_lives(self):
-        """Shows the current lives in the console as to not go over the scope of this milestone"""
-        print(f"HUD => Lives: {self.ships_left}/{self.max_ships}")
-
     def lose_life(self):
         """Takes away a life. Returns true if the player still has lives left"""
         self.ships_left -= 1
-        self.print_lives()
         return self.ships_left > 0
 
     def add_life(self):
@@ -81,7 +76,6 @@ class GameStats():
         if self.ships_left >= self.max_ships:
             return False
         self.ships_left += 1
-        self.print_lives()
         return True
 
     def update(self, destroyed):
