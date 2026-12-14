@@ -89,7 +89,7 @@ class Ship:
         """Returns false on the frames off frames of the flash while the ship is invulnerable"""
         if not self.is_invulnerable():
             return True
-        now = pygame.time.get_ticks()
+        now = self.game.game_clock.now()
         return (now//self.settings.flash_interval) % 2 == 0
 
     def fire(self):
@@ -106,11 +106,11 @@ class Ship:
 
     def is_invulnerable(self):
         """Returns true while the ship is still being protected after being hit"""
-        return pygame.time.get_ticks() < self.invulnerable_until
+        return self.game.game_clock.now() < self.invulnerable_until
 
     def start_invulnerability(self, duration):
         """Makes the ship unable to be hurt for a given time"""
-        self.invulnerable_until = pygame.time.get_ticks()+duration
+        self.invulnerable_until = self.game.game_clock.now() + duration
 
     def check_hit(self, group):
         """Removes every sprite in the group touching the ship's hitbox.
