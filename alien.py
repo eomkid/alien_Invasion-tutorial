@@ -5,7 +5,7 @@ Purpose: Defines the Alien sprite. Aliens stay in place,
 have a health value shown by a colored tint, they also
 flash as a warning to the player before they fire
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
-Date Updated: November 26, 2026
+Date Updated: December 13, 2026
 
 """
 import pygame
@@ -69,7 +69,7 @@ class Alien(Sprite):
     def draw_alien(self):
         """Draws the alien, adjusting blinking when the enemy is about to fire """
         if self.tracking:
-            blink = pygame.time.get_ticks() // self.settings.tracking_blink
+            blink = self.fleet.game.game_clock.now() // self.settings.tracking_blink
             if blink % 2 == 0:
                 self.screen.blit(self.flash_image, self.rect)
                 return

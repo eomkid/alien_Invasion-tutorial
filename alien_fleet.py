@@ -5,7 +5,7 @@ Purpose: Builds the alien fleet and controls how it fights back> The fleet stays
 On a random timer, the lowest alien of a random column flashes then fires, never being the
 same alien twice in a row. Some shots will be aimed at the player.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
-Date Updated: November 29, 2026
+Date Updated: December 13, 2026
 """
 import pygame
 import math
@@ -107,7 +107,7 @@ class AlienFleet:
         """Clears who is shooting and schedules the first shot of a new fleet"""
         self.shooter = None
         self.last_shooter = None
-        self.next_fire_time = (pygame.time.get_ticks() +
+        self.next_fire_time = (self.game.game_clock.now() +
                                self.settings.enemy_fire_start_delay)
 
     def update_fleet(self):
@@ -120,7 +120,7 @@ class AlienFleet:
         """Picks a shooter, warns with a flash, then fires when the timer is up"""
         if not self.fleet:
             return
-        now = pygame.time.get_ticks()
+        now = self.game.game_clock.now()
 
         if self.shooter is not None and not self.shooter.alive():
             self.shooter = None
