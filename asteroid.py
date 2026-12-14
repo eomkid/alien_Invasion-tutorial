@@ -6,7 +6,7 @@ them. Asteroids tumble down the screen behind the fleet, never touch the
 aliens, hurt the ship on contact and can be destroyed by the player's bullets.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 
-Date Updated: November 29, 2026
+Date Updated: December 13, 2026
 """
 import random
 import pygame
@@ -94,7 +94,7 @@ class AsteroidManager:
         """Picks a random time in the future for the next asteroid"""
         delay = random.randint(int(self.settings.asteroid_spawn_min),
                                int(self.settings.asteroid_spawn_max))
-        self.next_spawn = pygame.time.get_ticks() + delay
+        self.next_spawn = self.game.game_clock.now() + delay
 
     def spawn_asteroid(self):
         """Spawns one asteroid with a random size, speed, drift and spin"""
@@ -109,7 +109,7 @@ class AsteroidManager:
 
     def update(self):
         """Spawns on the timer, moves the asteroids and removes ones that left the screen"""
-        if pygame.time.get_ticks() >= self.next_spawn:
+        if self.game.game_clock.now() >= self.next_spawn:
             self.spawn_asteroid()
             self._schedule_next_spawn()
 
