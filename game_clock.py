@@ -18,3 +18,11 @@ class GameClock:
         """Starts the clock with no paused time stored"""
         self.paused_total = 0
         self.paused_started = None
+
+
+def now(self):
+    """Provides game time, minus time spent paused"""
+    current_time = pygame.time.get_ticks()
+    if self.paused_started is not None:
+        current_time = self.paused_started
+    return current_time - self.paused_total
