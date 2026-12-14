@@ -39,8 +39,8 @@ class Settings:
 
         new_hi_score_color = (255, 215, 0)
 
-        controls = ("Arrow Keys: Move", "Space: Fires", "X: Fires Special",
-                    "C: Cycles Weapons", "ESC: Pauses", "Q: Quits")
+        controls = {"Arrow Keys": "Move", "Space": "Fires", "X": "Fires Special",
+                    "C": "Cycles Weapons", "ESC": "Pauses", "Q": "Quits"}
 
         self.ship_file = Path.cwd() / 'Assets' / 'images' / 'ship2(no bg).png'
         self.ship_w = 40
