@@ -218,3 +218,28 @@ class HUD:
             self.screen.blit(key_image, (left, y))
             self.screen.blit(
                 action_image, (left + self.control_key_width + self.settings.control_gap, y))
+
+    def draw_menu(self):
+        """Draws the title and controls for the start screen"""
+        self._draw_centered_text(
+            self.settings.title, -120, self.title_font, self.settings.text_color)
+        self.draw_controls()
+
+    def draw_pause(self):
+        """Darkens the game and draws the pause text and controls"""
+        self.screen.blit(self.overlay, (0, 0))
+        self._draw_centered_text(
+            "Paused", -120, self.title_font, self.settings.text_color)
+        self.draw_controls()
+
+    def draw_game_over(self):
+        """Darkens the game and draws the game over text and the final score"""
+        self.screen.blit(self.overlay, (0, 0))
+        self._draw_centered_text(
+            "Game Over", -150, self.title_font, self.settings.text_color)
+        score_str = f"Final Score: {self.game_stats.score: ,.0f}"
+        self._draw_centered_text(
+            score_str, -90, self.font, self.settings.text_color)
+        if self.game_stats.new_hi_score:
+            self._draw_centered_text(
+                "New Hi-Score!", -60, self.font, self.settings.new_hi_score_color)
