@@ -4,7 +4,7 @@ Author: Brandon Barrett
 Purpose: Tracks the players lives and level. The most lives the player
 can hold grows with the number of levels completed in a run.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
-Date Updated: November 29, 2026
+Date Updated: December 13, 2026
 """
 
 import json
@@ -54,7 +54,7 @@ class GameStats():
         self.ships_left = self.settings.starting_ship_count
         self.score = 0
         self.level = 1
-        self.print_lives()
+        self.new_hi_score = False
 
     @property
     def max_ships(self):
@@ -83,13 +83,10 @@ class GameStats():
         self.print_lives()
         return True
 
-    def update(self, collisions):
-        """Updates the score, max score and hiscore after aliens are killed"""
-        # update score
-        self._update_score(collisions)
-        # update max_score
+    def update(self, destroyed):
+        """Updates the score, max score and hiscore after aliens or asteroids are destroyed"""
+        self._update_score(destroyed)
         self._update_max_score()
-        # update hi_score
         self._update_hi_score()
 
     def _update_max_score(self):
@@ -101,11 +98,12 @@ class GameStats():
         """Raises the hiscore if the cureent score is higher"""
         if self.score > self.hi_score:
             self.hi_score = self.score
+            self.new_hi_score = True
 
-    def _update_score(self, collisions):
-        """Adds points for every alien killed"""
-        for alien in collisions.values():
-            self.score += self.settings.alien_points
+    def _update_score(self, destroyed):
+        """Adds points for every alien or asteroid destroyed"""
+        for target in destroyed:
+            self.score += target.points
 
     def update_level(self):
         """ Goes up a level in the game"""
