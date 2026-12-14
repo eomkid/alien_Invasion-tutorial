@@ -1,8 +1,21 @@
-import pygame.font
-# from alien_invasion import AlienInvasion
-# from typing import TYPE_CHECKING
+"""
+Program Name: Alien Invasion
+Author: Brandon Barrett
+Purpose: Draws the text and indicators shown on top of the game.
+This includes scores level, lives, the selected weapon
+and if a shield is active or not. Also the hud is responsible
+for rendering text for the different screens of the game, the menu,
+pause and game over screens.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: December 13, 2026
+"""
 
-# if TYPE_CHECKING:
+import pygame
+import pygame.font
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from alien_invasion import AlienInvasion
 
 
 class HUD:
