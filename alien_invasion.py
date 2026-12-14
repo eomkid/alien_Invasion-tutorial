@@ -165,6 +165,18 @@ class AlienInvasion:
         print(f"HUD => Level {self.game_stats.level}")
         # M2: self.HUD.update_level()
 
+    def pause_game(self):
+        """Pauses the game, it's timers and shows the pause screen"""
+        self.game_state = PAUSED
+        self.game_clock.paused()
+        pygame.mouse.set_visible(True)
+
+    def resume_game(self):
+        """Unpaused the game, and its timers resuming normal gameplay"""
+        self.game_clock.resume()
+        self.game_state = PLAYING
+        pygame.mouse.set_visible(False)
+
     def restart_game(self):
         """Resets everything for a brand new game"""
         self.settings.initialize_dynamic_settings()
@@ -225,6 +237,13 @@ class AlienInvasion:
             self._quit_game()
             #   self.game_stats.save_scores()
             return
+
+        if event.key == pygame.K_ESCAPE:
+            if self.game_state == PLAYING:
+                self.pause_game()
+            elif self.game_state == PAUSED:
+                self.resume_game()
+
         if event.key == pygame.K_r:
             self.restart_game()
             return
