@@ -67,7 +67,7 @@ class HUD:
         self.control_lines = []
         key_width = 0
         action_width = 0
-        for key, action in self.settings.controls:
+        for key, action in self.settings.controls.items():
             key_image = self.small_font.render(
                 key, True, self.settings.control_color, None)
             action_image = self.small_font.render(
@@ -168,7 +168,7 @@ class HUD:
 
     def _update_shield_text(self):
         """Renders 'Shield Active' above the weapon text, only while there is a shield"""
-        if self.game.ship.has_shields:
+        if self.game.ship.has_shield:
             self.shield_image = self.font.render(
                 "SHIELD ACTIVE", True, self.settings.shield_color, None)
             self.shield_rect = self.shield_image.get_rect()

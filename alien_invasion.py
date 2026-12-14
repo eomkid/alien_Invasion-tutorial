@@ -48,7 +48,6 @@ class AlienInvasion:
             self.bg, (self.settings.screen_w, self.settings.screen_h))
 
         self.game_stats = GameStats(self)
-        self.HUD = HUD(self)
         self.running = True
         self.clock = pygame.time.Clock()
 
@@ -68,7 +67,7 @@ class AlienInvasion:
 
         self.alien_fleet = AlienFleet(self)
         self.asteroids = AsteroidManager(self)
-
+        self.HUD = HUD(self)
         self.play_button = Button(self, "Play")
         self.resume_button = Button(self, "Resume")
         self.restart_button = Button(self, "Restart")
@@ -125,8 +124,7 @@ class AlienInvasion:
         if self.game_stats.lose_life():
             self._respawn_ship()
         else:
-            self.game_state = GAME_OVER
-            print("HUD => Game Over - Press R to restart or Q to quit")
+            self._end_game()
 
     def _respawn_ship(self):
         """Clears dangers like asteroids and shots from the screen
@@ -243,7 +241,7 @@ class AlienInvasion:
     def _check_button_clicked(self):
         """Checks the game state that current button belongs too and acts according based on the state"""
         mouse_pos = pygame.mouse.get_pos()
-        if self.game_stats == MENU:
+        if self.game_state == MENU:
             if self.play_button.check_click(mouse_pos):
                 self.start_new_game()
         elif self.game_state == PAUSED:
