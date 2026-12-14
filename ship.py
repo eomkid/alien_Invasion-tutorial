@@ -131,7 +131,6 @@ class Ship:
             self.has_shield = False
             self.start_invulnerability(
                 self.settings.shield_break_invulnerable_time)
-            print("HUD => Shield: broken")
             return False
         return True
 
@@ -145,7 +144,6 @@ class Ship:
         if self.has_shield:
             return False
         self.has_shield = True
-        print("HUD => Shield: on")
         return True
 
     def reset_state(self):
