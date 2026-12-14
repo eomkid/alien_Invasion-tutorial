@@ -55,7 +55,7 @@ class PickupManager:
         self.game = game
         self.settings = game.settings
         self.pickups = pygame.sprite.Group()
-        self.last_spawn = pygame.time.get_ticks()
+        self.last_spawn = self.game.game_clock.now()
 
     def _choose_kind(self):
         """Picks a random kind using the weights in settings.
@@ -91,7 +91,7 @@ class PickupManager:
 
     def update(self):
         """Spawns the pickups on a timer, moves them, and removes any that fall off the screen"""
-        now = pygame.time.get_ticks()
+        now = self.game.game_clock.now()
         if now - self.last_spawn >= self.settings.pickup_spawn_rate:
             self.spawn_pickup()
             self.last_spawn = now
@@ -115,4 +115,4 @@ class PickupManager:
     def reset(self):
         """Clears all pickups and resets the spawn timer"""
         self.pickups.empty()
-        self.last_spawn = pygame.time.get_ticks()
+        self.last_spawn = self.game.game_clock.now()
