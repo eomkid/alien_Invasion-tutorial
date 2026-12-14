@@ -135,6 +135,12 @@ class AlienInvasion:
         self.asteroids.asteroids.empty()
         self.ship.respawn()
 
+    def _end_game(self):
+        """Ends the run, saves the hi score and changes the game state to Game Over"""
+        self.game_state = GAME_OVER
+        self.game_stats.save_scores()
+        pygame.mouse.set_visible(True)
+
     def _check_projectile_hits(self):
         """Checks the player's shots against aliens and asteroids"""
         alien_hit, destroyed_aliens = self.ship.arsenal.check_hits(
@@ -217,9 +223,9 @@ class AlienInvasion:
         pygame.display.flip()
 
     def _quit_game(self):
-        """Closes the game"""
+        """Closes the game and saves your score"""
         self.running = False
-        # self.game_stats.save_score()
+        self.game_stats.save_scores()
         pygame.quit()
         sys.exit()
 
